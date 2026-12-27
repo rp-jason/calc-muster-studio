@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>테이블 구성 분석 — 2인·4인·단체석 어디가 비는지, 홍보 방향 계산 | 사장님 계산기</title><meta name="description" content="우리 가게 테이블 구성(2인석·4인석·6인석·8인석)과 인원별 손님 수를 넣으면 어떤 자리가 비는지, 데이트 손님과 단체 손님 중 어디에 홍보를 집중해야 하는지, 남은 영업일에 하루 몇 팀을 더 받아야 하는지 알려 줍니다.">
-<link rel="canonical" href="https://calc.muster-studio.com/table-mix/"><meta property="og:title" content="테이블 구성 분석 — 2인·4인·단체석 어디가 비는지, 홍보 방향 계산 | 사장님 계산기"><meta property="og:description" content="우리 가게 테이블 구성(2인석·4인석·6인석·8인석)과 인원별 손님 수를 넣으면 어떤 자리가 비는지, 데이트 손님과 단체 손님 중 어디에 홍보를 집중해야 하는지, 남은 영업일에 하루 몇 팀을 더 받아야 하는지 알려 줍니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/table-mix/">
+<link rel="canonical" href="https://muster-studio.com/table-mix/"><meta property="og:title" content="테이블 구성 분석 — 2인·4인·단체석 어디가 비는지, 홍보 방향 계산 | 사장님 계산기"><meta property="og:description" content="우리 가게 테이블 구성(2인석·4인석·6인석·8인석)과 인원별 손님 수를 넣으면 어떤 자리가 비는지, 데이트 손님과 단체 손님 중 어디에 홍보를 집중해야 하는지, 남은 영업일에 하루 몇 팀을 더 받아야 하는지 알려 줍니다."><meta property="og:type" content="website"><meta property="og:url" content="https://muster-studio.com/table-mix/">
 <link rel="stylesheet" href="/static/style.css"></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
 <main class="wrap"><span class="badge">2027년 기준</span><h1>테이블 구성 분석</h1><p class="lead">데이트 손님이 부족한지, 단체 손님이 부족한지 숫자로 보고 남은 기간 홍보 방향을 정하세요.</p>
@@ -53,8 +53,11 @@ try{const sm=JSON.parse(localStorage.getItem('bossCalc.summary')||'null');if(sm&
 bind(()=>{const days=num('days'),turns=num('turns'),sales=num('sales'),goal=num('goal')/100;
 const sm=(()=>{try{return JSON.parse(localStorage.getItem('bossCalc.summary')||'null')}catch(e){return null}})();
 const t=SEG.map(s=>num('t'+s.k)),g=SEG.map(s=>num('g'+s.k));const cap=t.map(x=>x*turns*days);
-const used=[0,0,0,0];let waste=0;
-for(let i=0;i<4;i++){let left=g[i];for(let j=i;j<4&&left>0;j++){const free=cap[j]-used[j];const take=j===3?left:Math.min(left,Math.max(free,0));used[j]+=take;if(j>i)waste+=take*(SEG[j].size-SEG[i].size);left-=take}}
+const used=[0,0,0,0],merged=[0,0,0,0];let waste=0,overT=0;const big=[3,2,1,0].find(j=>t[j]>0);
+for(let i=0;i<4;i++){let left=g[i];
+ for(let j=i;j<4&&left>0;j++){if(!t[j])continue;const take=Math.min(left,Math.max(cap[j]-used[j],0));used[j]+=take;if(j>i)waste+=take*(SEG[j].size-SEG[i].size);left-=take}
+ for(let j=i-1;j>=0&&left>0;j--){if(!t[j])continue;const n=Math.ceil(SEG[i].size/SEG[j].size);const take=Math.min(left,Math.floor(Math.max(cap[j]-used[j],0)/n));used[j]+=take*n;merged[i]+=take;left-=take}
+ if(left>0&&big!=null){used[big]+=left;overT+=left}}
 const guests=g.reduce((a,x,i)=>a+x*SEG[i].size,0);const per=guests?sales/guests:0;
 const util=cap.map((c,i)=>c?used[i]/c:0);const totalCap=cap.reduce((a,b)=>a+b,0),totalUsed=used.reduce((a,b)=>a+b,0);
 const short=cap.map((c,i)=>Math.max(c*goal-used[i],0));const shortDay=short.map(x=>days?x/days:0);const gainDay=shortDay.map((x,i)=>x*SEG[i].size*per);
@@ -62,14 +65,15 @@ const fmtp=x=>Math.round(x*100)+'%';
 let h=`<div class="lbl">전체 테이블 이용률</div><div class="big">${totalCap?fmtp(totalUsed/totalCap):'-'}</div><div class="lbl">1인당 매출 약 ${won(per)} · 팀당 평균 ${won(g.reduce((a,b)=>a+b,0)?sales/g.reduce((a,b)=>a+b,0):0)}</div><div class="seg-r">`;
 SEG.forEach((s,i)=>{if(!t[i]&&!g[i])return;h+=`<div><span class="nm">${s.nm}</span><span class="bar" style="flex:1"><i style="width:${Math.min(util[i]*100,100)}%;${util[i]<goal?'background:#ff8a5c':''}"></i></span><span class="v">${t[i]?fmtp(util[i]):'자리 없음'}</span></div>`});
 h+=`</div>`;
-const over=SEG.map((s,i)=>g[i]>cap[i]&&cap[i]>=0?i:-1).filter(i=>i>=0&&g[i]>cap[i]);
+SEG.forEach((s,i)=>{if(merged[i])h+=`<div class="lbl" style="margin-top:8px">ℹ️ ${s.nm}이 없거나 모자라서 ${['2인','3~4인','5~6인','7인 이상'][i]} 손님 ${Math.round(merged[i])}팀은 작은 테이블을 붙여 앉은 것으로 계산했습니다.</div>`});
+if(overT)h+=`<div class="warn">자리보다 손님 팀 수가 많습니다(약 ${Math.round(overT)}팀 초과). 영업일 수·회전 수가 맞는지 확인해 주세요. 맞다면 이미 꽉 차 있으니 홍보보다 회전율·객단가를 올리는 쪽이 효과적입니다.</div>`;
 // 홍보 추천: 목표 대비 모자란 매출이 가장 큰 자리
 const order=SEG.map((s,i)=>i).filter(i=>t[i]).sort((a,b)=>gainDay[b]-gainDay[a]);
 if(order.length&&gainDay[order[0]]>0){const i=order[0],s=SEG[i];const adc=num('ad');const teamRev=s.size*per;const cmr=(()=>{try{const v=JSON.parse(localStorage.getItem('bossCalc.summary')||'null');return v&&v.cm?v.cm:0.55}catch(e){return 0.55}})();
  h+=`<div class="rec">📣 <b>남은 기간 홍보는 '${s.who}'에 집중하세요.</b><br>${s.nm} 이용률이 ${fmtp(util[i])}로 목표(${fmtp(goal)})보다 낮습니다. 하루 <b>${Math.ceil(shortDay[i]*10)/10}팀</b>을 더 받으면 하루 약 <b>${won(gainDay[i])}</b> 매출이 늘어납니다.<br><span style="color:var(--sub);font-size:14px">추천: ${s.how}</span>`+(adc&&teamRev?`<br>💸 광고비로 ${won(adc)}을 쓴다면, 광고를 보고 이 인원대 손님이 <b>${Math.ceil(adc/(teamRev*cmr))}팀</b> 이상 더 와야 광고비가 빠집니다. (한 팀이 평균 ${won(teamRev)} 쓰고, 그중 재료비·수수료 빼고 ${Math.round(cmr*100)}%인 ${won(teamRev*cmr)}이 남는 기준)`:'')+`</div>`;
  if(order[1]!=null&&gainDay[order[1]]>0){const j=order[1];h+=`<div class="rec" style="background:#f4efe6">두 번째로는 <b>${SEG[j].who}</b> — 하루 ${Math.ceil(shortDay[j]*10)/10}팀 더 받으면 약 ${won(gainDay[j])}</div>`}}
-else if(order.length)h+=`<div class="okm">모든 자리가 목표 이용률 이상 차고 있습니다. 회전 수를 늘리거나(웨이팅 관리·식사 시간) 객단가를 올리는 쪽이 효과적입니다.</div>`;
-SEG.forEach((s,i)=>{if(t[i]&&util[i]>=0.95)h+=`<div class="warn">${s.nm}이 거의 꽉 찹니다(${fmtp(util[i])}). 이 인원대 손님을 놓치고 있을 수 있어, 테이블 배치를 바꿔 ${s.nm}을 늘리는 것도 검토해 보세요.</div>`});
+else if(order.length&&!overT)h+=`<div class="okm">모든 자리가 목표 이용률 이상 차고 있습니다. 회전 수를 늘리거나(웨이팅 관리·식사 시간) 객단가를 올리는 쪽이 효과적입니다.</div>`;
+if(!overT)SEG.forEach((s,i)=>{if(t[i]&&util[i]>=0.95)h+=`<div class="warn">${s.nm}이 거의 꽉 찹니다(${fmtp(util[i])}). 이 인원대 손님을 놓치고 있을 수 있어, 테이블 배치를 바꿔 ${s.nm}을 늘리는 것도 검토해 보세요.</div>`});
 if(waste>0)h+=`<div class="warn">작은 자리가 모자라 큰 자리에 앉은 손님 때문에 약 ${Math.round(waste).toLocaleString()}석이 비었습니다 (하루 약 ${Math.round(waste/days)}석). 테이블을 붙였다 떼는 구성을 고려해 보세요.</div>`;
 if(sm&&sm.last>=0&&sm.remBiz>0&&sm.needDay>0){const avgTeam=g.reduce((a,b)=>a+b,0)?sales/g.reduce((a,b)=>a+b,0):0;const gap=Math.max(sm.needDay-sm.avgDay,0);
  h+=`<div class="link">📊 <b>${sm.m}월 성적표와 연결</b><br>목표까지 남은 ${sm.remBiz}영업일 동안 하루 ${won(sm.needDay)}이 필요합니다 (지금까지 일평균 ${won(sm.avgDay)}).`+(gap>0&&order.length?`<br>하루 ${won(gap)}를 더 벌려면 <b>${SEG[order[0]].nm} 손님 하루 ${Math.ceil(gap/(SEG[order[0]].size*per)*10)/10}팀</b> 또는 평균 팀 기준 <b>${Math.ceil(gap/avgTeam*10)/10}팀</b>을 더 받으면 됩니다.`:'<br>✅ 지금 속도면 목표를 채웁니다.')+`</div>`}
