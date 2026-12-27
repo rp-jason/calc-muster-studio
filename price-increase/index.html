@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>메뉴 가격 인상 계산기 · 얼마 올리면 손님이 줄어도 괜찮을까 | 사장님 계산기</title><meta name="description" content="재료비가 올랐을 때 메뉴 가격을 얼마 올려야 하는지, 가격을 올리면 판매량이 몇 %까지 줄어도 이익이 그대로인지 계산합니다. 판매량 변화별 한 달 이익도 표로 보여 드립니다.">
 <link rel="canonical" href="https://muster-studio.com/price-increase/"><meta property="og:title" content="메뉴 가격 인상 계산기 · 얼마 올리면 손님이 줄어도 괜찮을까 | 사장님 계산기"><meta property="og:description" content="재료비가 올랐을 때 메뉴 가격을 얼마 올려야 하는지, 가격을 올리면 판매량이 몇 %까지 줄어도 이익이 그대로인지 계산합니다. 판매량 변화별 한 달 이익도 표로 보여 드립니다."><meta property="og:type" content="website"><meta property="og:url" content="https://muster-studio.com/price-increase/">
-<link rel="stylesheet" href="/static/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276690579931938" crossorigin="anonymous"></script></head><body>
+<link rel="stylesheet" href="/static/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276690579931938" crossorigin="anonymous"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "재료비만큼만 올리면 되는 거 아닌가요?", "acceptedAnswer": {"@type": "Answer", "text": "일반과세자는 올린 금액의 1/11이 부가세로 나가고 카드수수료도 붙어서, 재료비 오른 만큼만 올리면 이익이 줄어듭니다. 이 계산기는 이익을 그대로 지키는 가격을 따로 알려 드립니다."}}, {"@type": "Question", "name": "권장 판매가부터 정하고 싶어요", "acceptedAnswer": {"@type": "Answer", "text": "메뉴 원가율 계산기에서 목표 원가율에 맞는 권장 판매가를 먼저 구해 보세요."}}, {"@type": "Question", "name": "가격을 올리면 정말 손님이 줄어드나요?", "acceptedAnswer": {"@type": "Answer", "text": "메뉴와 상권에 따라 다릅니다. 단골 비중이 높거나 대체할 가게가 적으면 거의 줄지 않고, 비슷한 가게가 많은 상권이면 더 민감합니다. 올린 뒤 2~4주 판매량을 올리기 전과 비교해 보세요."}}, {"@type": "Question", "name": "몇 % 올리는 게 적당한가요?", "acceptedAnswer": {"@type": "Answer", "text": "한 번에 10% 이상 올리면 손님이 가격 변화를 크게 느낍니다. 재료비가 많이 올랐다면 5~10%씩 나눠 올리거나, 구성을 바꾼 새 메뉴로 내놓는 방법이 부담이 적습니다."}}]}</script></head><body>
 <header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
 <main class="wrap"><span class="badge">2027년 기준</span><h1>메뉴 가격 인상 계산기</h1><p class="lead">가격을 올리면 손님이 몇 %까지 줄어도 괜찮은지, 재료비 오른 만큼 얼마를 올려야 하는지 계산합니다.</p>
 <script src="/static/calc.js"></script>
@@ -38,6 +38,8 @@
 <h2>자주 묻는 질문</h2>
 <details><summary>재료비만큼만 올리면 되는 거 아닌가요?</summary><p>일반과세자는 올린 금액의 1/11이 부가세로 나가고 카드수수료도 붙어서, 재료비 오른 만큼만 올리면 이익이 줄어듭니다. 이 계산기는 이익을 그대로 지키는 가격을 따로 알려 드립니다.</p></details>
 <details><summary>권장 판매가부터 정하고 싶어요</summary><p><a href="/menu-cost/">메뉴 원가율 계산기</a>에서 목표 원가율에 맞는 권장 판매가를 먼저 구해 보세요.</p></details>
+<details><summary>가격을 올리면 정말 손님이 줄어드나요?</summary><p>메뉴와 상권에 따라 다릅니다. 단골 비중이 높거나 대체할 가게가 적으면 거의 줄지 않고, 비슷한 가게가 많은 상권이면 더 민감합니다. 올린 뒤 2~4주 판매량을 올리기 전과 비교해 보세요.</p></details>
+<details><summary>몇 % 올리는 게 적당한가요?</summary><p>한 번에 10% 이상 올리면 손님이 가격 변화를 크게 느낍니다. 재료비가 많이 올랐다면 5~10%씩 나눠 올리거나, 구성을 바꾼 새 메뉴로 내놓는 방법이 부담이 적습니다.</p></details>
 </article>
 <script>
 const nice=v=>v<=0?0:(v<10000?Math.ceil(v/100)*100:Math.ceil(v/500)*500);
@@ -57,6 +59,7 @@ bind(()=>{
 });
 </script>
 
+<section class="rel"><h2>함께 쓰면 좋은 계산기</h2><div class="grid"><a class="tile" href="/menu-cost/"><i>🥩</i><b>메뉴 원가율 계산기</b><span>부가세 빼고 진짜 원가율, 판매가 역산</span></a><a class="tile" href="/channel-price/"><i>🏷️</i><b>채널별 판매가 계산기</b><span>홀·포장·배달앱별로 똑같이 남는 가격</span></a><a class="tile" href="/break-even/"><i>⚖️</i><b>손익분기점 계산기</b><span>적자 안 나는 한 달·하루 매출, 하루 몇 팀</span></a></div></section>
 </main>
 <footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
 </body></html>

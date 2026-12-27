@@ -46,3 +46,5 @@ summary{font-weight:700;cursor:pointer}
 footer{margin-top:50px;padding:28px 0 40px;border-top:1px solid var(--line);color:var(--sub);font-size:13px}
 @media(max-width:480px){h1{font-size:25px}.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.result .big{font-size:30px}}
 .two>*{min-width:0}.inp input{width:100%}
+
+.rel{margin:28px 0 8px}.rel h2{font-size:20px;margin:0 0 4px}
