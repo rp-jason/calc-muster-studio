@@ -168,7 +168,7 @@ function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=rad
  h+=`<div class="scroll" style="margin-top:16px"><table class="wk" style="background:transparent;color:#fff"><tr><th style="background:#2a251e;color:#bdb3a5">주차 <small>(만원)</small></th><th style="background:#2a251e;color:#bdb3a5">외형매출</th><th style="background:#2a251e;color:#bdb3a5">고정비 배분</th><th style="background:#2a251e;color:#bdb3a5">순익</th></tr>
  ${rows.map(r=>`<tr><td style="border-color:#3a342b">${r.i+1}주차<br><small style="color:#9c9285">${m}/${r.w.s}~${r.w.e}</small></td><td style="border-color:#3a342b">${r.i<=last?mw(r.v):'-'}</td><td style="border-color:#3a342b">${mw(r.fx)}</td><td style="border-color:#3a342b">${r.i<=last?t(r.pr):'-'}</td></tr>`).join('')}
  <tr><td style="border-color:#3a342b"><b>합계</b></td><td style="border-color:#3a342b"><b>${mw(cum)}</b></td><td style="border-color:#3a342b">${mw(fixed*doneDays/n)}</td><td style="border-color:#3a342b"><b>${t(cumP)}</b></td></tr></table></div>
- <table><tr><td>변동비율 (매출 100원당 나가는 돈)</td><td>${(Math.round(vr*1000)/10)}%</td></tr><tr><td>한 달 고정비</td><td>${won(fixed)}</td></tr><tr><td>　└ 인건비 ${S.staff.length}명</td><td>${won(labor)}</td></tr><tr><td>　└ 임대료 등</td><td>${won(other-adv)}</td></tr>${adv?`<tr><td>　└ 광고·홍보비</td><td>${won(adv)}</td></tr><tr><td>광고비 본전 매출 (광고로 이만큼은 더 팔아야 본전)</td><td>${won(cm>0?adv/cm:0)}${remBiz>0&&cm>0?` <small style="color:#bdb3a5">· 영업일 하루 ${won(adv/cm/Math.max(totBiz,1))}</small>`:''}</td></tr>`:''}<tr><td>　└ 인건비 중 4대보험·퇴직적립</td><td>${won(ler+lsv)}</td></tr></table>`;
+ <table><tr><td>변동비율 (매출 100원당 나가는 돈)</td><td>${(Math.round(vr*1000)/10)}%</td></tr><tr><td>한 달 고정비</td><td>${won(fixed)}</td></tr><tr><td>　└ 인건비 ${S.staff.length}명</td><td>${won(labor)}</td></tr><tr><td>　└ 임대료 등</td><td>${won(other-adv)}</td></tr>${adv?`<tr><td>　└ 광고·홍보비</td><td>${won(adv)}</td></tr><tr><td>광고비를 메우려면 더 팔아야 할 매출</td><td>${won(cm>0?adv/cm:0)}${remBiz>0&&cm>0?` <small style="color:#bdb3a5">· 영업일 하루 ${won(adv/cm/Math.max(totBiz,1))}</small>`:''}</td></tr>`:''}<tr><td>　└ 인건비 중 4대보험·퇴직적립</td><td>${won(ler+lsv)}</td></tr></table>`;
  if(last>=0){const A=[];const pct1=x=>Math.round(x*10)/10;
   const gap=needDay-avgDay;const gapR=avgDay?gap/avgDay*100:0;
   // 1 매출 속도
@@ -186,7 +186,7 @@ function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=rad
   // 5 배달
   const dfee=num('delivf'),dsh=num('delivs');if(dsh>=15&&dfee>=20)A.push({lv:1,t:'배달 비용 부담이 큼',d:`매출의 ${pct1(dsh)}%가 배달인데 앱이 ${pct1(dfee)}%를 가져갑니다. 배달로만 한 달 약 ${won(proj*dsh/100*dfee/100)}이 나갑니다.`,a:'포장 주문 할인이나 매장 방문 쿠폰으로 일부를 포장·홀로 돌리면 같은 매출에서 더 남습니다.'});
   // 6 광고
-  if(adv&&cm>0){const be2=adv/cm;A.push({lv:0,t:'광고비 본전 기준',d:`광고비 ${won(adv)}을 회수하려면 광고로 ${won(be2)} 이상 추가 매출이 나야 합니다.`,a:'광고마다 "어디서 보고 왔는지" 손님에게 물어 기록하고, 본전이 안 되는 광고는 다음 달에 끄세요.'})}
+  if(adv&&cm>0){const be2=adv/cm;A.push({lv:0,t:'광고비, 얼마나 더 팔아야 본전일까',d:`매출 100원을 팔면 재료비·카드수수료·부가세를 빼고 ${Math.round(cm*100)}원이 남습니다. 그래서 광고비 ${won(adv)}을 메우려면 광고 덕분에 매출이 <b>${won(be2)}</b>(영업일 하루 약 ${won(be2/Math.max(totBiz,1))}) 더 나와야 합니다. 그보다 덜 늘면 광고비만큼 손해입니다.`,a:'광고마다 "어디서 보고 왔는지" 손님에게 물어 기록하고, 본전이 안 되는 광고는 다음 달에 끄세요.'})}
   // 7 적자
   if(projP<0)A.unshift({lv:3,t:'이대로면 이번 달 적자',d:`예상 순이익이 ${won(projP)}입니다. 손익분기까지 남은 기간 하루 ${won(beDay)}이 필요합니다.`,a:'가장 먼저 고정비(인건비 스케줄)와 재료비율을 점검하고, 단기 매출은 단체·예약 손님 유치가 효과가 큽니다.'});
   A.sort((x,y)=>y.lv-x.lv);
