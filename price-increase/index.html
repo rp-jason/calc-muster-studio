@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>메뉴 가격 인상 계산기 · 얼마 올리면 손님이 줄어도 괜찮을까 | 사장님 계산기</title><meta name="description" content="재료비가 올랐을 때 메뉴 가격을 얼마 올려야 하는지, 가격을 올리면 판매량이 몇 %까지 줄어도 이익이 그대로인지 계산합니다. 판매량 변화별 한 달 이익도 표로 보여 드립니다.">
+<link rel="canonical" href="https://muster-studio.com/price-increase/"><meta property="og:title" content="메뉴 가격 인상 계산기 · 얼마 올리면 손님이 줄어도 괜찮을까 | 사장님 계산기"><meta property="og:description" content="재료비가 올랐을 때 메뉴 가격을 얼마 올려야 하는지, 가격을 올리면 판매량이 몇 %까지 줄어도 이익이 그대로인지 계산합니다. 판매량 변화별 한 달 이익도 표로 보여 드립니다."><meta property="og:type" content="website"><meta property="og:url" content="https://muster-studio.com/price-increase/">
+<link rel="stylesheet" href="/static/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276690579931938" crossorigin="anonymous"></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>메뉴 가격 인상 계산기</h1><p class="lead">가격을 올리면 손님이 몇 %까지 줄어도 괜찮은지, 재료비 오른 만큼 얼마를 올려야 하는지 계산합니다.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="two">
+  <div class="row"><label>지금 판매가</label><div class="inp"><input id="p0" inputmode="numeric" data-money value="15,000"><span>원</span></div></div>
+  <div class="row"><label>올릴 판매가</label><div class="inp"><input id="p1" inputmode="numeric" data-money value="16,000"><span>원</span></div></div>
+ </div>
+ <div class="two">
+  <div class="row"><label>지금 재료 원가</label><div class="inp"><input id="c0" inputmode="numeric" data-money value="5,000"><span>원</span></div></div>
+  <div class="row"><label>앞으로 재료 원가</label><div class="inp"><input id="c1" inputmode="numeric" data-money value="5,500"><span>원</span></div><small>재료비가 오르지 않았으면 같게 두세요.</small></div>
+ </div>
+ <div class="two">
+  <div class="row"><label>이 메뉴 한 달 판매량</label><div class="inp"><input id="q" inputmode="numeric" data-money value="600"><span>개</span></div></div>
+  <div class="row"><label>카드·결제 수수료</label><div class="inp"><input id="fee" inputmode="decimal" value="1"><span>%</span></div><small>배달 위주면 20~25%</small></div>
+ </div>
+ <div class="row"><label>과세 유형</label>
+  <div class="seg"><label><input type="radio" name="tax" value="gen" checked><span>일반과세자</span></label><label><input type="radio" name="tax" value="simple"><span>간이과세자·면세</span></label></div></div>
+ <div class="result" id="out"></div>
+</div>
+<div class="ad"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8276690579931938" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+<article>
+<h2>가격을 올리면 손님이 얼마나 줄어도 될까?</h2>
+<p>가격을 올리면 메뉴 하나에서 남는 돈이 커집니다. 그래서 판매량이 조금 줄어도 전체 이익은 그대로이거나 오히려 늘어납니다. 이 계산기는 그 '버틸 수 있는 감소율'을 계산합니다.</p>
+<p class="formula">버틸 수 있는 판매량 감소율 = 1 − (지금 1개당 남는 돈 ÷ 올린 뒤 1개당 남는 돈)</p>
+<h3>예시</h3>
+<table><tr><th>항목</th><th>지금</th><th>인상 후</th></tr>
+<tr><td>판매가</td><td>15,000원</td><td>16,000원</td></tr>
+<tr><td>재료 원가</td><td>5,000원</td><td>5,000원</td></tr>
+<tr><td>1개당 남는 돈 (부가세·수수료 뺀 뒤)</td><td>8,486원</td><td>9,385원</td></tr>
+<tr><td>버틸 수 있는 감소율</td><td colspan="2">약 9.6% — 판매량이 9.6%까지 줄어도 이익은 같음</td></tr></table>
+<h2>가격 올릴 때 손님 이탈을 줄이는 방법</h2>
+<ul><li>한 번에 크게보다 500~1,000원씩 나눠 올리기</li><li>양·구성을 조금 바꾸거나 사이드 메뉴를 붙여 '새 메뉴'처럼 보이게 하기</li><li>가장 많이 팔리는 대표 메뉴는 두고, 원가가 많이 오른 메뉴부터 올리기</li><li>매장 안내문으로 재료비 인상 이유를 솔직하게 알리기</li></ul>
+<h2>자주 묻는 질문</h2>
+<details><summary>재료비만큼만 올리면 되는 거 아닌가요?</summary><p>일반과세자는 올린 금액의 1/11이 부가세로 나가고 카드수수료도 붙어서, 재료비 오른 만큼만 올리면 이익이 줄어듭니다. 이 계산기는 이익을 그대로 지키는 가격을 따로 알려 드립니다.</p></details>
+<details><summary>권장 판매가부터 정하고 싶어요</summary><p><a href="/menu-cost/">메뉴 원가율 계산기</a>에서 목표 원가율에 맞는 권장 판매가를 먼저 구해 보세요.</p></details>
+</article>
+<script>
+const nice=v=>v<=0?0:(v<10000?Math.ceil(v/100)*100:Math.ceil(v/500)*500);
+bind(()=>{
+ const p0=num('p0'),p1=num('p1'),c0=num('c0'),c1=num('c1'),q=num('q'),f=num('fee')/100,gen=radio('tax')==='gen';
+ const keep=(p,c)=>gen?(p/1.1-p*f-c):(p-p*f*1.1-c);
+ const m0=keep(p0,c0),m1=keep(p1,c1);
+ const den=gen?(1/1.1-f):(1-f*1.1);const exact=den>0?(m0+c1)/den:0;const hold=nice(exact);
+ const prof0=m0*q;
+ let h=`<div class="lbl">1개당 남는 돈 (재료비·부가세·수수료 뺀 뒤)</div><div class="big">${won(m0)} → ${won(m1)}</div>`;
+ if(m1<=0){h+=`<div class="warn">올린 가격으로도 재료비를 못 건집니다.</div>`}
+ else if(m1<=m0){h+=`<div class="warn">재료비가 오른 만큼 가격을 못 올려서, 판매량이 그대로여도 한 달 이익이 ${won((m0-m1)*q)} 줄어듭니다. 이익을 지키려면 판매가를 <b>${won(hold)}</b> 이상으로 하세요.</div>`}
+ else{const drop=1-m0/m1;h+=`<div class="okm">판매량이 <b>${pct(drop*100)}</b>까지 줄어도 이익은 그대로입니다. 한 달 ${Math.round(q)}개 기준으로 <b>${Math.floor(q*drop)}개</b>까지 덜 팔려도 괜찮습니다.</div>`}
+ h+=`<table><tr><td>재료비 오른 뒤 이익을 지키는 가격</td><td>${won(hold)} <small style="color:#bdb3a5">(최소 ${won(exact)})</small></td></tr><tr><td>지금 이 메뉴로 한 달 남는 돈<br><small style="color:#bdb3a5">인건비·임대료 빼기 전</small></td><td>${won(prof0)}</td></tr></table>
+ <div class="lbl" style="margin-top:14px">올린 뒤 판매량이 줄면 한 달 이익은</div><table>`+[0,5,10,15,20].map(d=>{const v=m1*q*(1-d/100);const diff=v-prof0;return `<tr><td>${d?d+'% 덜 팔릴 때':'판매량 그대로'}</td><td>${won(v)} <small style="color:${diff<0?'#ff8a5c':'#7ee2a8'}">(${diff<0?'':'+'}${won(diff)})</small></td></tr>`}).join('')+`</table>`;
+ document.getElementById('out').innerHTML=h;
+});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>
