@@ -1,0 +1,192 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이번 달 가게 성적표 — 주차별 매출·순익·필요 일매출 계산기 | 사장님 계산기</title><meta name="description" content="주차별 외형매출만 넣으면 순익, 목표 진척도, 남은 기간에 하루 얼마를 팔아야 이익이 남는지 계산합니다. 알바·정직원 인건비(주휴·4대보험·퇴직적립)와 고정비를 담아 두면 매달 자동으로 이어서 씁니다.">
+<link rel="canonical" href="https://calc.muster-studio.com/monthly-profit/"><meta property="og:title" content="이번 달 가게 성적표 — 주차별 매출·순익·필요 일매출 계산기 | 사장님 계산기"><meta property="og:description" content="주차별 외형매출만 넣으면 순익, 목표 진척도, 남은 기간에 하루 얼마를 팔아야 이익이 남는지 계산합니다. 알바·정직원 인건비(주휴·4대보험·퇴직적립)와 고정비를 담아 두면 매달 자동으로 이어서 씁니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/monthly-profit/">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>이번 달 가게 성적표</h1><p class="lead">주차별 매출만 넣으면 이번 달 순익, 진척도, 앞으로 하루 얼마씩 팔아야 하는지가 나옵니다. 직원과 고정비는 한 번 담아 두면 이 기기에 저장돼 매달 그대로 씁니다.</p>
+<script src="/static/calc.js"></script>
+<style>
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.sec h2{font-size:19px;margin:0 0 12px;display:flex;align-items:center;gap:8px}.sec h2 em{font-style:normal;background:var(--ink);color:#fff;border-radius:99px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+.item{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px;background:#fcfaf6}
+.item-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.item-h input{flex:1;min-width:0;border:0;background:transparent;font:800 17px P;color:var(--ink);outline:0}
+.tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}.tag.ft{background:#e8f1ff;color:#2457c5}
+.del{border:0;background:none;color:#b0a698;font-size:22px;cursor:pointer;line-height:1;padding:0 4px}
+.cost{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);margin-top:4px;padding-top:10px;font-size:14px;color:var(--sub)}.cost b{font-size:19px;color:var(--ink)}
+.cost-d{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.5}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btn{flex:1;min-width:130px;border:1.5px dashed var(--acc);background:var(--acc2);color:var(--acc);font:800 16px P;border-radius:12px;padding:13px;cursor:pointer}
+.btn.g{border-style:solid;border-color:var(--line);background:#fff;color:var(--ink)}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+.line .inp input{font-size:17px;padding:10px 12px}.line .nm input{font-weight:700}
+.chk{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;margin:6px 0}.chk input{width:20px;height:20px;accent-color:var(--acc)}
+.sticky{position:sticky;bottom:0;z-index:5;background:var(--ink);color:#fff;border-radius:16px 16px 0 0;padding:14px 18px;margin:0 -18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 -8px 24px rgba(0,0,0,.15)}
+.sticky .v{font-size:24px;font-weight:800;color:#ffd24a}.sticky .m{font-size:14px;color:#bdb3a5;text-align:right}
+.neg{color:#ff8a6b!important}
+#final table td:first-child{color:#d8cfc2}
+.sm3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media(max-width:480px){.sm3{grid-template-columns:1fr 1fr}.line{grid-template-columns:1fr 1fr auto}}
+@media print{header,.ad,.btns,.del,.sticky,article,footer{display:none!important}.sec{break-inside:avoid}}
+.wk{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+.wk th,.wk td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.wk th:first-child,.wk td:first-child{text-align:left}.wk th{background:#f0ebe2;font-size:13px}
+.wk input{width:100%;min-width:92px;border:1.5px solid var(--line);border-radius:8px;font:700 15px P;padding:7px 8px;text-align:right}
+.wk .p{color:#1f7a4d;font-weight:800}.wk .n{color:#c2410c;font-weight:800}.scroll{overflow-x:auto;margin:0 -4px}
+.bar{height:14px;background:#3a342b;border-radius:99px;overflow:hidden;margin:6px 0 2px;position:relative}.bar i{display:block;height:100%;background:#ffd24a;border-radius:99px}.bar b{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.kpi div{background:#2a251e;border-radius:12px;padding:12px}.kpi span{display:block;font-size:12px;color:#bdb3a5;font-weight:700}.kpi b{font-size:19px;display:block;line-height:1.35}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days label{margin:0}.days input{display:none}.days span{display:block;width:40px;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 0;font-weight:700;cursor:pointer;background:#fff}.days input:checked+span{background:var(--ink);color:#fff;border-color:var(--ink)}
+</style>
+<div class="sec"><h2><em>1</em>이번 달 목표</h2>
+ <div class="two"><div class="row"><label>대상 월</label><div class="inp"><input id="ym" type="month"></div></div>
+ <div class="row"><label>목표 순이익 (한 달)</label><div class="inp"><input id="goal" inputmode="numeric" data-money placeholder="0"><span>원</span></div><small>0이면 '적자 안 나는 매출(손익분기)'을 기준으로 봅니다.</small></div></div>
+ <div class="row"><label>정기 휴무 요일</label><div class="days" id="offd"></div><small>남은 영업일 계산에 씁니다.</small></div>
+</div>
+<div class="sec"><h2><em>2</em>매출에 따라 나가는 돈</h2><p style="margin:-6px 0 12px;color:var(--sub);font-size:14px">비율은 몰라도 됩니다. 아는 금액만 넣으면 자동으로 계산합니다.</p>
+ <div class="row"><label>과세 유형</label><div class="seg"><label><input type="radio" name="tax" value="gen" checked><span>일반과세자</span></label><label><input type="radio" name="tax" value="simple"><span>간이과세자·면세</span></label></div><small>일반과세자는 매출의 1/11을 부가세로 떼어 두고 계산합니다(보수적 — 실제 납부액은 매입세액 공제로 더 적습니다).</small></div>
+ 
+ <div class="row"><label>작년 카드 매출 규모</label><div class="inp"><select id="tier"><option value="0.4">3억 원 이하</option><option value="1.0" selected>3억 ~ 5억 원</option><option value="1.15">5억 ~ 10억 원</option><option value="1.45">10억 ~ 30억 원</option><option value="2.0">30억 원 초과 (일반, 약 2%)</option></select></div><small>카드 수수료율이 자동으로 정해집니다 (영세·중소 가맹점 신용카드 우대수수료 기준).</small></div>
+ <div class="two">
+  <div class="row"><label>지난달 총매출</label><div class="inp"><input id="lsales" inputmode="numeric" data-money placeholder="포스 월 매출"><span>원</span></div></div>
+  <div class="row"><label>지난달 식자재비</label><div class="inp"><input id="lfood" inputmode="numeric" data-money placeholder="거래처에 준 돈 합계"><span>원</span></div><small>고기·채소·주류 등 거래처 결제 합계. 통장·카드 내역의 거래처 금액을 더하면 됩니다.</small></div>
+ </div>
+ <div class="row"><label>배달앱을 쓰시나요?</label><div class="seg"><label><input type="radio" name="dv" value="no" checked><span>안 씀</span></label><label><input type="radio" name="dv" value="yes"><span>씀</span></label></div></div>
+ <div class="two" id="dvbox" style="display:none">
+  <div class="row"><label>지난달 배달 주문금액</label><div class="inp"><input id="dorder" inputmode="numeric" data-money placeholder="0"><span>원</span></div><small>배달앱 사장님 사이트 → 정산 내역의 '주문금액' 합계 (앱 여러 개면 더해서)</small></div>
+  <div class="row"><label>지난달 실제 입금액</label><div class="inp"><input id="dpaid" inputmode="numeric" data-money placeholder="0"><span>원</span></div><small>같은 화면의 '입금(정산) 금액' 합계</small></div>
+ </div>
+ <div class="okm" id="auto" style="background:#f1ede4;color:var(--ink)"></div>
+ <details style="margin-top:12px"><summary>계산된 비율 직접 고치기</summary><div style="margin-top:12px"><div class="sm3">
+  <div class="row"><label>재료비 비율</label><div class="inp"><input id="foodr" inputmode="decimal" value="35"><span>%</span></div><small>외형매출 대비 재료비</small></div>
+  <div class="row"><label>카드 결제 비율</label><div class="inp"><input id="cardr" inputmode="decimal" value="90"><span>%</span></div></div>
+  <div class="row"><label>카드 수수료율</label><div class="inp"><input id="cardf" inputmode="decimal" value="1.0"><span>%</span></div><small>연매출 3억 이하 0.4%, 3~5억 1.0%, 5~10억 1.15% (신용 우대)</small></div>
+  <div class="row"><label>배달앱 매출 비중</label><div class="inp"><input id="delivs" inputmode="decimal" value="0"><span>%</span></div></div>
+  <div class="row"><label>배달앱 총 부담률</label><div class="inp"><input id="delivf" inputmode="decimal" value="23"><span>%</span></div><small>정산서 공제 합계 ÷ 주문금액. 기본값은 중기중앙회 조사 배민 평균</small></div>
+ </div>
+</div></details>
+</div>
+<div class="sec"><h2><em>3</em>직원 담기</h2>
+ <div class="row"><label>가게 규모</label><div class="seg"><label><input type="radio" name="size" value="u5" checked><span>5인 미만</span></label><label><input type="radio" name="size" value="o5"><span>5인 이상</span></label></div><small>5인 이상이면 연장·야간근무에 50%를 더 줍니다. 사장님 본인은 빼고 셉니다.</small></div>
+ <label class="chk"><input type="checkbox" id="sev" checked>퇴직금 적립분 포함 (1년 이상 일할 직원의 월급 1/12)</label>
+ <div class="row" style="max-width:260px"><label>산재보험 요율</label><div class="inp"><input id="sanjae" inputmode="decimal" value="0.86"><span>%</span></div><small>음식점업 0.8% + 출퇴근재해 0.06% = 0.86% (2026년 고용노동부 고시). 2027년 요율은 12월 말 고시 예정이며, 가게별 실적에 따라 다를 수 있어 근로복지공단 고지서 요율이 가장 정확합니다.</small></div>
+ <div id="staff"></div>
+ <div class="btns"><button class="btn" id="addPt">＋ 알바 담기</button><button class="btn" id="addFt">＋ 정직원 담기</button></div>
+</div>
+
+<div class="sec"><h2><em>4</em>나머지 고정비 (한 달)</h2>
+ <div id="costs"></div>
+ <div class="btns"><button class="btn" id="addCost">＋ 비용 항목 추가</button></div>
+</div>
+<div class="sec"><h2><em>5</em>주차별 외형매출 입력</h2>
+ <p style="margin:0 0 10px;color:var(--sub);font-size:14px">포스의 주간 매출(부가세 포함 전체 금액)을 지난 주까지 넣으세요. 넣은 주까지를 '지난 기간'으로 보고 남은 기간을 계산합니다.</p>
+ <div class="scroll"><table class="wk" id="wkin"></table></div>
+</div>
+<div class="result" id="final"></div>
+<div class="btns" style="margin-top:12px"><button class="btn g" onclick="window.print()">인쇄 · PDF로 저장</button><button class="btn g" id="reset">처음부터 다시</button></div>
+<div class="sticky"><div><div style="font-size:13px;color:#bdb3a5;font-weight:700">이번 달 예상 순이익</div><div class="v" id="stV">0원</div></div><div class="m" id="stM"></div></div>
+
+<article>
+<h2>이 계산기는 이렇게 계산합니다</h2>
+<table><tr><th>항목</th><th>계산</th></tr>
+<tr><td>변동비율</td><td>부가세 1/11(일반과세) + 재료비율 + 카드 수수료(카드 비율×수수료율, 배달 제외분) + 배달앱 비중×부담률</td></tr>
+<tr><td>고정비</td><td>인건비 합계 + 임대료 등 고정비. 주차별로는 그 주의 날짜 수만큼 나눠 배분</td></tr>
+<tr><td>주차별 순익</td><td>외형매출 × (1 − 변동비율) − 그 주 고정비 배분</td></tr>
+<tr><td>손익분기 매출</td><td>한 달 고정비 ÷ (1 − 변동비율)</td></tr>
+<tr><td>목표 달성 매출</td><td>(한 달 고정비 + 목표 순이익) ÷ (1 − 변동비율)</td></tr>
+<tr><td>남은 기간 필요 일매출</td><td>(목표 달성 매출 − 지금까지 매출) ÷ 남은 영업일</td></tr>
+<tr><td>알바 월급</td><td>(시급 × 주 근무시간 + 주휴수당) × 4.345주 + 연장·야간 가산(5인 이상)</td></tr>
+<tr><td>사장님 부담 4대보험</td><td>국민연금 5% + 건강보험 3.595% + 장기요양(건강보험료의 약 13.9%) + 고용보험 1.15% + 산재보험(업종 요율)</td></tr>
+<tr><td>퇴직금 적립</td><td>월급 ÷ 12 (주 15시간 이상 직원)</td></tr>
+</table>
+<h2>자주 묻는 질문</h2>
+<details><summary>입력한 내용은 어디에 저장되나요?</summary><p>지금 쓰고 있는 휴대폰·컴퓨터의 브라우저에만 저장됩니다. 서버로 전송되지 않으며, 다른 기기에서는 보이지 않습니다. '처음부터 다시'를 누르면 지워집니다.</p></details>
+<details><summary>3.3%로 신고하는 알바는 사장님 부담이 없나요?</summary><p>3.3%는 직원 월급에서 떼어 대신 내는 세금이라 사장님이 따로 더 내는 돈은 없습니다. 다만 실제로는 근로자에 해당해 4대보험 가입 대상인 경우가 많으니 주의하세요.</p></details>
+<details><summary>부가세를 왜 1/11 전부 빼나요?</summary><p>재료비·임대료 등에 붙은 부가세(매입세액)는 공제되지만 가게마다 크게 달라, 남는 돈을 부풀리지 않도록 보수적으로 계산했습니다. 실제 이익은 이보다 조금 더 클 수 있습니다.</p></details>
+<p class="src">2027년 최저임금 10,700원, 국민연금 10%(사업주 5%), 건강보험 7.19% 동결 기준. 장기요양·고용보험 인상안·산재 요율은 확정 고시 후 업데이트합니다. 소득세·종합소득세는 포함하지 않은 참고용 계산입니다.</p>
+</article>
+
+<script>
+const KEY='bossCalc.monthly.v2';const W=4.345;
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{staff:[],costs:[{n:'임대료',v:0},{n:'관리비',v:0},{n:'전기·가스·수도',v:0},{n:'기타 (소모품·보험 등)',v:0}],f:{},wk:{}};
+const fields=['ym','goal','foodr','cardr','cardf','delivs','delivf','sanjae','tier','lsales','lfood','dorder','dpaid'];S.man=S.man||{};S.wk=S.wk||{};S.off=S.off||[];
+const DN=['월','화','수','목','금','토','일'];$('offd').innerHTML=DN.map((d,i)=>`<label><input type=checkbox data-off=${i} ${S.off.includes(i)?'checked':''}><span>${d}</span></label>`).join('');
+if(!S.f.ym){const t=new Date();S.f.ym=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')}
+fields.forEach(f=>{if(S.f[f]!=null)$(f).value=S.f[f]});if(S.f.tax)document.querySelector(`input[name=tax][value=${S.f.tax}]`).checked=true;if(S.f.size)document.querySelector(`input[name=size][value=${S.f.size}]`).checked=true;if(S.f.sev!=null)$('sev').checked=S.f.sev;if(S.f.dv)document.querySelector(`input[name=dv][value=${S.f.dv}]`).checked=true;
+const M=v=>{const d=String(v||'').replace(/[^\d]/g,'');return d?parseInt(d,10):0};const fmt=n=>n?Math.round(n).toLocaleString('ko-KR'):'';
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function person(p,i){const pt=p.t==='pt';return `<div class="item" data-i="${i}"><div class="item-h"><span class="tag ${pt?'':'ft'}">${pt?'알바':'정직원'}</span><input data-k="n" value="${esc(p.n)}" placeholder="이름 (예: 알바 A)"><button class="del" data-del="${i}" aria-label="삭제">×</button></div>
+${pt?`<div class="sm3"><div class="row"><label>시급</label><div class="inp"><input data-k="w" inputmode="numeric" data-m value="${fmt(p.w)}"><span>원</span></div></div>
+<div class="row"><label>하루 시간</label><div class="inp"><input data-k="h" inputmode="decimal" value="${p.h??''}"><span>시간</span></div></div>
+<div class="row"><label>주 근무일</label><div class="inp"><input data-k="d" inputmode="numeric" value="${p.d??''}"><span>일</span></div></div>
+<div class="row"><label>야간(22~6시)</label><div class="inp"><input data-k="nt" inputmode="decimal" value="${p.nt??0}"><span>시간/일</span></div></div></div>
+<div class="row"><label>신고 방식</label><div class="seg"><label><input type="radio" name="dd${i}" data-k="dd" value="ins" ${p.dd==='ins'?'checked':''}><span>4대보험</span></label><label><input type="radio" name="dd${i}" data-k="dd" value="33" ${p.dd==='33'?'checked':''}><span>3.3%</span></label><label><input type="radio" name="dd${i}" data-k="dd" value="none" ${p.dd==='none'?'checked':''}><span>신고 안 함</span></label></div></div>`
+:`<div class="row"><label>월급 (세전, 식대 등 포함)</label><div class="inp"><input data-k="w" inputmode="numeric" data-m value="${fmt(p.w)}"><span>원</span></div></div>
+<label class="chk"><input type="checkbox" data-k="ins" ${p.ins!==false?'checked':''}>4대보험 가입</label>`}
+<div class="cost"><span>사장님 실제 부담</span><b data-out="${i}">0원</b></div><div class="cost-d" data-det="${i}"></div></div>`}
+function costLine(c,i){return `<div class="line" data-c="${i}"><div class="inp nm"><input data-ck="n" value="${esc(c.n)}" placeholder="항목 이름"></div><div class="inp"><input data-ck="v" inputmode="numeric" data-m value="${fmt(c.v)}" placeholder="0"><span>원</span></div><button class="del" data-cdel="${i}" aria-label="삭제">×</button></div>`}
+function draw(){$('staff').innerHTML=S.staff.map(person).join('');$('costs').innerHTML=S.costs.map(costLine).join('');calc()}
+function empCost(p,o5,sanjae,sev){let g=0,info='',week=0,ins=false;
+ if(p.t==='pt'){const w=M(p.w),h=+p.h||0,d=+p.d||0,nt=Math.min(+p.nt||0,h);week=h*d;const over=Math.max(h-8,0)*d;const reg=Math.min(week-over,40);const over2=week-reg;
+  const base=w*reg*W,juhu=week>=15?Math.min(reg,40)/40*8*w*W:0,ov=over2*w*(o5?1.5:1)*W,ng=o5?nt*d*w*.5*W:0;g=base+juhu+ov+ng;ins=p.dd==='ins';
+  info=`월급 ${won(g)} (주 ${week}시간${juhu?', 주휴 포함':', 주휴 없음'}${ov?', 연장 '+won(ov):''}${ng?', 야간가산 '+won(ng):''})`;if(w&&w<10700)info+=' · <b style="color:#c2410c">최저임금 미달</b>'}
+ else{g=M(p.w);week=40;ins=p.ins!==false;info=`월급 ${won(g)}`;if(g&&g<2236300)info+=' · <b style="color:#c2410c">월 최저임금(223만 6,300원, 주 40시간 기준) 미달</b>'}
+ let er=0;if(ins){const hi=g*.03595;er=g*.05+hi+hi*.139+g*.0115+g*sanjae/100;info+=` · 4대보험 사장님분 ${won(er)}`}
+ const sv=sev&&week>=15?g/12:0;if(sv)info+=` · 퇴직금 적립 ${won(sv)}`;
+ return {g,er,sv,total:g+er+sv,info}}
+function weeks(ym){const [y,m]=ym.split('-').map(Number);const n=new Date(y,m,0).getDate();const W=[];let cur=null;
+ for(let d=1;d<=n;d++){const dow=(new Date(y,m-1,d).getDay()+6)%7;if(!cur||dow===0){cur={s:d,e:d,days:0,biz:0};W.push(cur)}cur.e=d;cur.days++;if(!S.off.includes(dow))cur.biz++}return {W,n,m}}
+function derive(){const dv=radio('dv')==='yes';$('dvbox').style.display=dv?'':'none';const notes=[];
+ const set=(id,v)=>{if(!S.man[id])$(id).value=v};
+ set('cardf',$('tier').value);
+ const ls=num('lsales'),lf=num('lfood');if(ls&&lf){set('foodr',(Math.round(lf/ls*1000)/10));notes.push(`재료비 비율 <b>${$('foodr').value}%</b> (식자재비 ÷ 매출)`)}else notes.push(`재료비 비율 <b>${$('foodr').value}%</b> — 지난달 매출·식자재비를 넣으면 우리 가게 값으로 바뀝니다`);
+ if(dv){const o=num('dorder'),pd=num('dpaid');if(o&&ls)set('delivs',Math.round(o/ls*1000)/10);if(o&&pd)set('delivf',Math.round((o-pd)/o*1000)/10);notes.push(`배달 비중 <b>${$('delivs').value}%</b> · 배달앱이 떼 가는 비율 <b>${$('delivf').value}%</b>`)}else set('delivs',0);
+ notes.push(`카드 수수료율 <b>${$('cardf').value}%</b> · 카드 결제 비율 <b>${$('cardr').value}%</b>`);
+ $('auto').innerHTML='자동 계산: '+notes.join('<br>')}
+function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=radio('tax');f.dv=radio('dv');f.size=radio('size');f.sev=$('sev').checked;S.f=f;
+ const gen=f.tax==='gen',o5=f.size==='o5',sanjae=num('sanjae');
+ const ds=Math.min(num('delivs'),100)/100;const vr=(gen?1/11:0)+num('foodr')/100+(1-ds)*num('cardr')/100*num('cardf')/100+ds*num('delivf')/100;
+ let labor=0,lg=0,ler=0,lsv=0;S.staff.forEach((p,i)=>{const c=empCost(p,o5,sanjae,f.sev);labor+=c.total;lg+=c.g;ler+=c.er;lsv+=c.sv;const o=document.querySelector(`[data-out="${i}"]`);if(o){o.textContent=won(c.total);document.querySelector(`[data-det="${i}"]`).innerHTML=c.info}});
+ const other=S.costs.reduce((a,c)=>a+M(c.v),0);const fixed=labor+other;const goal=M(f.goal);
+ const {W:wks,n,m}=weeks(f.ym||'2027-01');const wkey=f.ym;S.wk[wkey]=S.wk[wkey]||[];const ws=S.wk[wkey];
+ const cm=1-vr;const be=cm>0?fixed/cm:0;const tgt=cm>0?(fixed+goal)/cm:0;
+ // 입력표
+ if(!document.querySelector('#wkin input')||$('wkin').dataset.ym!==wkey||$('wkin').dataset.n!=wks.length){$('wkin').dataset.ym=wkey;$('wkin').dataset.n=wks.length;
+  $('wkin').innerHTML='<tr><th>주차</th><th>기간</th><th>영업일</th><th>외형매출 (원)</th></tr>'+wks.map((w,i)=>`<tr><td><b>${i+1}주차</b></td><td>${m}/${w.s}~${m}/${w.e}</td><td>${w.biz}일</td><td><input data-wk="${i}" inputmode="numeric" value="${fmt(ws[i]||0)}" placeholder="미입력"></td></tr>`).join('')}
+ let cum=0,cumP=0,doneBiz=0,doneDays=0,last=-1;const rows=[];const totBiz=wks.reduce((a,w)=>a+w.biz,0);
+ wks.forEach((w,i)=>{const v=M(ws[i]);const fx=fixed*w.days/n;if(v>0){last=i}const pr=v*cm-fx;rows.push({w,i,v,fx,pr})});
+ rows.forEach(r=>{if(r.i<=last){cum+=r.v;cumP+=r.pr;doneBiz+=r.w.biz;doneDays+=r.w.days}});
+ const remBiz=totBiz-doneBiz;const needDay=remBiz>0?Math.max(tgt-cum,0)/remBiz:0;const beDay=remBiz>0?Math.max(be-cum,0)/remBiz:0;
+ const avgDay=doneBiz?cum/doneBiz:0;const proj=cum+avgDay*remBiz;const projP=proj*cm-fixed;
+ const prog=tgt?cum/tgt*100:0;const timeProg=totBiz?doneBiz/totBiz*100:0;
+ const mw=v=>Math.round(v/10000).toLocaleString('ko-KR');const t=(v)=>`<span class="${v<0?'n':'p'}">${mw(v)}</span>`;
+ let h=`<div class="lbl">${m}월 가게 성적표</div>`;
+ if(last<0){h+=`<div class="big">주차별 매출을 넣어 주세요</div>`}
+ else{h+=`<div class="big ${projP<0?'neg':''}">${won(projP)}</div><div class="lbl">지금 속도면 이번 달 예상 순이익 (지금까지 순익 ${won(cumP)})</div>
+ <div style="margin-top:14px" class="lbl">목표 진척도 ${Math.round(prog)}% · 기간 경과 ${Math.round(timeProg)}%</div><div class="bar"><i style="width:${Math.min(prog,100)}%"></i><b style="left:${Math.min(timeProg,100)}%"></b></div>
+ <div class="lbl" style="font-size:12px">${prog>=timeProg?'✅ 기간보다 매출이 앞서 있습니다':'⚠ 기간보다 매출이 뒤처져 있습니다'} (흰 선 = 오늘까지 지났어야 할 지점)</div>
+ <div class="kpi"><div><span>남은 ${remBiz}영업일, 목표 달성하려면</span><b>${cum>=tgt?'✅ 목표 달성':'하루 '+won(needDay)}</b></div><div><span>적자만 면하려면 (손익분기)</span><b>${cum>=be?'✅ 이미 넘었습니다':'하루 '+won(beDay)}</b></div>
+ <div><span>지금까지 일평균 매출</span><b>${won(avgDay)}</b></div><div><span>${goal?'목표 달성 매출':'손익분기 매출'} (한 달)</span><b>${won(goal?tgt:be)}</b></div></div>`}
+ h+=`<div class="scroll" style="margin-top:16px"><table class="wk" style="background:transparent;color:#fff"><tr><th style="background:#2a251e;color:#bdb3a5">주차 <small>(만원)</small></th><th style="background:#2a251e;color:#bdb3a5">외형매출</th><th style="background:#2a251e;color:#bdb3a5">고정비 배분</th><th style="background:#2a251e;color:#bdb3a5">순익</th></tr>
+ ${rows.map(r=>`<tr><td style="border-color:#3a342b">${r.i+1}주차<br><small style="color:#9c9285">${m}/${r.w.s}~${r.w.e}</small></td><td style="border-color:#3a342b">${r.i<=last?mw(r.v):'-'}</td><td style="border-color:#3a342b">${mw(r.fx)}</td><td style="border-color:#3a342b">${r.i<=last?t(r.pr):'-'}</td></tr>`).join('')}
+ <tr><td style="border-color:#3a342b"><b>합계</b></td><td style="border-color:#3a342b"><b>${mw(cum)}</b></td><td style="border-color:#3a342b">${mw(fixed*doneDays/n)}</td><td style="border-color:#3a342b"><b>${t(cumP)}</b></td></tr></table></div>
+ <table><tr><td>변동비율 (매출 100원당 나가는 돈)</td><td>${(Math.round(vr*1000)/10)}%</td></tr><tr><td>한 달 고정비</td><td>${won(fixed)}</td></tr><tr><td>　└ 인건비 ${S.staff.length}명</td><td>${won(labor)}</td></tr><tr><td>　└ 임대료 등</td><td>${won(other)}</td></tr><tr><td>　└ 인건비 중 4대보험·퇴직적립</td><td>${won(ler+lsv)}</td></tr></table>`;
+ if(cm<=0)h+=`<div class="warn">변동비율이 100%를 넘습니다. 재료비율·수수료 입력을 확인하세요.</div>`;
+ if(S.staff.length>=5&&!o5)h+=`<div class="warn">직원이 ${S.staff.length}명 담겨 있습니다. 상시 5인 이상이면 '5인 이상'을 골라야 연장·야간 가산이 반영됩니다.</div>`;
+ $('final').innerHTML=h;$('stV').textContent=last<0?'-':won(projP);$('stV').className='v'+(projP<0&&last>=0?' neg':'');$('stM').innerHTML=last<0?'주차 매출을 넣어 주세요':`진척 ${Math.round(prog)}%<br>필요 일매출 ${won(needDay)}`;
+ localStorage.setItem(KEY,JSON.stringify(S))}
+document.addEventListener('input',e=>{const t=e.target;if(['foodr','cardr','cardf','delivs','delivf'].includes(t.id))S.man[t.id]=true;if(t.dataset.wk!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):'';S.wk[S.f.ym][+t.dataset.wk]=M(t.value);calc();return}if(t.dataset.m!=null||t.dataset.money!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):''}
+ const it=t.closest('[data-i]');if(it&&t.dataset.k){const p=S.staff[+it.dataset.i];p[t.dataset.k]=t.type==='checkbox'?t.checked:(t.dataset.m!=null?M(t.value):t.value)}
+ const cl=t.closest('[data-c]');if(cl&&t.dataset.ck){const c=S.costs[+cl.dataset.c];c[t.dataset.ck]=t.dataset.ck==='v'?M(t.value):t.value}
+ calc()});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.off!=null){const i=+t.dataset.off;S.off=t.checked?[...S.off,i]:S.off.filter(x=>x!==i);$('wkin').dataset.n='';calc();return}const it=t.closest('[data-i]');if(it&&t.dataset.k){const p=S.staff[+it.dataset.i];p[t.dataset.k]=t.type==='checkbox'?t.checked:t.value}calc()});
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.id==='addPt'){S.staff.push({t:'pt',n:'알바 '+String.fromCharCode(65+S.staff.filter(x=>x.t==='pt').length),w:10700,h:5,d:5,nt:0,dd:'ins'});draw()}
+ if(t.id==='addFt'){S.staff.push({t:'ft',n:'정직원 '+(S.staff.filter(x=>x.t==='ft').length+1),w:2800000,ins:true});draw()}
+ if(t.id==='addCost'){S.costs.push({n:'',v:0});draw()}
+ if(t.dataset.del!=null){S.staff.splice(+t.dataset.del,1);draw()}
+ if(t.dataset.cdel!=null){S.costs.splice(+t.dataset.cdel,1);draw()}
+ if(t.id==='reset'&&confirm('입력한 내용을 모두 지울까요?')){localStorage.removeItem(KEY);location.reload()}});
+draw();
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>

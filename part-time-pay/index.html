@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알바 월급 계산기 2027 (주휴·야간수당·3.3% 포함) | 사장님 계산기</title><meta name="description" content="시급, 근무시간, 근무일만 넣으면 주휴수당과 야간·연장수당까지 더한 알바 월급을 계산합니다. 5인 미만·이상 구분, 3.3% 공제와 4대보험 공제 후 실수령액도 보여 줍니다.">
+<link rel="canonical" href="https://calc.muster-studio.com/part-time-pay/"><meta property="og:title" content="알바 월급 계산기 2027 (주휴·야간수당·3.3% 포함) | 사장님 계산기"><meta property="og:description" content="시급, 근무시간, 근무일만 넣으면 주휴수당과 야간·연장수당까지 더한 알바 월급을 계산합니다. 5인 미만·이상 구분, 3.3% 공제와 4대보험 공제 후 실수령액도 보여 줍니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/part-time-pay/">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>알바 월급 계산기</h1><p class="lead">주휴수당, 야간·연장수당, 공제까지 한 번에 계산합니다. 사장님 인건비 계산용으로도 쓸 수 있습니다.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="row"><label>시급</label><div class="inp"><input id="wage" inputmode="numeric" data-money value="10,700"><span>원</span></div><small>2027년 최저시급 10,700원</small></div>
+ <div class="two">
+  <div class="row"><label>하루 근무시간</label><div class="inp"><input id="hours" inputmode="decimal" value="6"><span>시간</span></div><small>쉬는 시간 제외</small></div>
+  <div class="row"><label>일주일 근무일</label><div class="inp"><input id="days" inputmode="numeric" value="5"><span>일</span></div></div>
+ </div>
+ <div class="row"><label>그중 밤 10시~아침 6시 근무</label><div class="inp"><input id="night" inputmode="decimal" value="0"><span>시간/일</span></div></div>
+ <div class="row"><label>가게 직원 수</label><div class="seg"><label><input type="radio" name="size" value="u5" checked><span>5인 미만</span></label><label><input type="radio" name="size" value="o5"><span>5인 이상</span></label></div><small>5인 이상이면 야간·연장근무에 50%를 더 줘야 합니다.</small></div>
+ <div class="row"><label>공제 방식</label><div class="seg"><label><input type="radio" name="ded" value="none" checked><span>공제 없음</span></label><label><input type="radio" name="ded" value="33"><span>3.3%</span></label><label><input type="radio" name="ded" value="ins"><span>4대보험</span></label></div></div>
+ <div class="result" id="out"></div>
+</div>
+
+<article>
+<h2>월급은 이렇게 계산됩니다</h2>
+<table><tr><th>항목</th><th>계산</th></tr>
+<tr><td>기본급</td><td>시급 × 1주 근무시간(최대 40) × 4.345주</td></tr>
+<tr><td>주휴수당</td><td>1주 15시간 이상이면 (1주 시간 ÷ 40 × 8, 최대 8시간) × 시급 × 4.345주</td></tr>
+<tr><td>연장수당 (5인 이상)</td><td>하루 8시간·주 40시간을 넘은 시간 × 시급 × 1.5</td></tr>
+<tr><td>야간가산 (5인 이상)</td><td>밤 10시~아침 6시 근무시간 × 시급 × 0.5 (추가분)</td></tr></table>
+<p>5인 미만 가게는 연장·야간 가산이 의무가 아니라서, 넘는 시간도 시급 그대로 계산합니다.</p>
+<h2>공제 방식 차이</h2>
+<table><tr><th>방식</th><th>내용</th></tr>
+<tr><td>3.3%</td><td>사업소득세 3% + 지방소득세 0.3%. 프리랜서처럼 신고하는 방식입니다.</td></tr>
+<tr><td>4대보험 (직원 부담분)</td><td>국민연금 5% · 건강보험 3.595% · 장기요양 (건강보험료의 약 13.9%) · 고용보험 0.9%. 2027년 예정 요율 기준이며, 소득세는 별도입니다.</td></tr></table>
+<h2>자주 묻는 질문</h2>
+<details><summary>알바도 4대보험을 들어야 하나요?</summary><p>원칙적으로 한 달 60시간(주 약 15시간) 이상 일하면 4대보험 가입 대상입니다. 근무시간이 짧아도 보험마다 기준이 조금씩 다르니 4대사회보험 정보연계센터에서 확인하세요.</p></details>
+<details><summary>사장님이 내는 돈은 얼마인가요?</summary><p>4대보험은 사장님도 비슷한 금액을 함께 냅니다(국민연금 5%, 건강보험 3.595%, 장기요양, 고용보험 0.9%+고용안정사업 0.25%, 산재보험 업종 요율). 인건비를 계산할 때는 월급에 약 10% 이상을 더해 잡는 게 안전합니다.</p></details>
+<p class="src">기준: 근로기준법 제55·56조, 2027년 최저임금 10,700원. 4대보험 요율은 2027년 발표 예정치(국민연금 10%, 건강보험 7.19% 동결, 고용보험 현행 1.8%)이며 확정 시 업데이트합니다. 참고용 계산입니다.</p>
+</article>
+<script>
+bind(()=>{const w=num('wage'),h=num('hours'),d=num('days'),n=Math.min(num('night'),h);const o5=radio('size')==='o5';const W=4.345;
+const week=h*d;
+const dayOver=Math.max(h-8,0)*d;const regWeek=Math.min(week-dayOver,40);const over=week-regWeek;
+const base=w*regWeek*W;
+const juhu=week>=15?Math.min(regWeek,40)/40*8*w*W:0;
+const overPay=over*w*(o5?1.5:1)*W;
+const nightPay=o5?n*d*w*0.5*W:0;
+const gross=base+juhu+overPay+nightPay;
+let ded=0,dl='';const m=radio('ded');
+if(m==='33'){ded=Math.floor(gross*0.03/10)*10+Math.floor(gross*0.003/10)*10;dl='3.3% 공제'}
+if(m==='ins'){const np=gross*0.05,hi=gross*0.03595,lt=hi*0.139,ei=gross*0.009;ded=np+hi+lt+ei;dl='4대보험 직원 부담 (소득세 별도)'}
+let html=`<div class="lbl">한 달 예상 월급 (세전)</div><div class="big">${won(gross)}</div><table>
+<tr><td>기본급</td><td>${won(base)}</td></tr><tr><td>주휴수당</td><td>${won(juhu)}</td></tr>`;
+if(over)html+=`<tr><td>연장근무 ${o5?'(1.5배)':'(가산 없음)'}</td><td>${won(overPay)}</td></tr>`;
+if(o5&&n)html+=`<tr><td>야간가산</td><td>${won(nightPay)}</td></tr>`;
+if(m!=='none')html+=`<tr><td>${dl}</td><td>-${won(ded)}</td></tr><tr><td><b>실수령액</b></td><td><b>${won(gross-ded)}</b></td></tr>`;
+html+=`</table>`;
+if(week<15)html+=`<div class="warn">1주 15시간 미만이라 주휴수당이 없습니다.</div>`;
+if(!o5&&n)html+=`<div class="okm">5인 미만 가게는 야간가산이 의무가 아니라 계산에서 뺐습니다.</div>`;
+if(w&&w<10700)html+=`<div class="warn">시급이 2027년 최저임금(10,700원)보다 낮습니다.</div>`;
+$('out').innerHTML=html});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>퇴직금 계산기 2027 (평균임금 자동 계산) | 사장님 계산기</title><meta name="description" content="입사일, 마지막 근무일, 최근 3개월 급여만 넣으면 퇴직금을 계산합니다. 평균임금, 재직일수, 상여금·연차수당 반영까지 자동으로 계산합니다.">
+<link rel="canonical" href="https://calc.muster-studio.com/severance/"><meta property="og:title" content="퇴직금 계산기 2027 (평균임금 자동 계산) | 사장님 계산기"><meta property="og:description" content="입사일, 마지막 근무일, 최근 3개월 급여만 넣으면 퇴직금을 계산합니다. 평균임금, 재직일수, 상여금·연차수당 반영까지 자동으로 계산합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/severance/">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>퇴직금 계산기</h1><p class="lead">직원이 그만둘 때 줘야 할 퇴직금을 미리 계산해 보세요.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="two">
+  <div class="row"><label>입사일</label><div class="inp"><input id="start" type="date" value="2025-03-02"></div></div>
+  <div class="row"><label>마지막 근무일</label><div class="inp"><input id="end" type="date" value="2026-12-31"></div></div>
+ </div>
+ <div class="row"><label>최근 3개월 받은 급여 합계 (세전)</label><div class="inp"><input id="pay3" inputmode="numeric" data-money value="7,500,000"><span>원</span></div><small>기본급 + 주휴·연장·야간수당 등 매달 받은 돈 전부</small></div>
+ <div class="two">
+  <div class="row"><label>최근 1년 상여금 합계</label><div class="inp"><input id="bonus" inputmode="numeric" data-money value="0"><span>원</span></div></div>
+  <div class="row"><label>최근 1년 연차수당 합계</label><div class="inp"><input id="leave" inputmode="numeric" data-money value="0"><span>원</span></div></div>
+ </div>
+ <div class="result" id="out"></div>
+</div>
+
+<article>
+<h2>퇴직금 계산 방법</h2>
+<p class="formula">퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365)</p>
+<p class="formula">1일 평균임금 = (최근 3개월 급여 + 1년 상여금 × 3/12 + 1년 연차수당 × 3/12) ÷ 최근 3개월 날짜 수</p>
+<p>'최근 3개월'은 퇴직일(마지막 근무일 다음 날) 바로 전 3개월이며, 날짜 수는 89~92일입니다.</p>
+<h2>퇴직금을 줘야 하는 경우</h2>
+<table><tr><th>조건</th><th>내용</th></tr><tr><td>재직 기간</td><td>1년 이상</td></tr><tr><td>근무시간</td><td>4주 평균 1주 15시간 이상</td></tr><tr><td>가게 규모</td><td>5인 미만 포함, 모든 사업장</td></tr><tr><td>지급 기한</td><td>퇴직 후 14일 이내 (합의하면 연장 가능)</td></tr></table>
+<h2>자주 묻는 질문</h2>
+<details><summary>알바도 퇴직금을 줘야 하나요?</summary><p>네. 1년 이상, 주 15시간 이상 일했다면 알바도 퇴직금 대상입니다.</p></details>
+<details><summary>평균임금이 통상임금보다 낮으면요?</summary><p>법에 따라 평균임금이 통상임금보다 적으면 통상임금으로 계산합니다. 최근 3개월에 결근이 많았던 경우 등에 해당할 수 있어 노무사 확인을 권합니다.</p></details>
+<details><summary>세금은 떼나요?</summary><p>퇴직금에는 퇴직소득세가 붙습니다. 이 계산기는 세전 금액만 보여 줍니다.</p></details>
+<p class="src">기준: 근로자퇴직급여 보장법 제8조, 근로기준법 제2조(평균임금). 참고용 계산이며, 정확한 금액은 고용노동부 퇴직금 계산기나 노무사와 확인하세요.</p>
+</article>
+<script>
+const D=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};
+bind(()=>{const s=$('start').value,e=$('end').value;if(!s||!e)return;
+const sd=D(s),ed=D(e)+86400000;const days=Math.round((ed-sd)/86400000);
+const q=new Date(ed);q.setUTCMonth(q.getUTCMonth()-3);const d3=Math.round((ed-q.getTime())/86400000);
+const p=num('pay3'),b=num('bonus'),l=num('leave');
+const avg=(p+b*3/12+l*3/12)/d3;const sev=avg*30*days/365;
+let html;
+if(days<365)html=`<div class="lbl">퇴직금</div><div class="big">대상 아님</div><table><tr><td>재직일수</td><td>${days.toLocaleString()}일</td></tr></table><div class="warn">재직 기간이 1년 미만이라 퇴직금 지급 대상이 아닙니다.</div>`;
+else html=`<div class="lbl">예상 퇴직금 (세전)</div><div class="big">${won(sev)}</div><table>
+<tr><td>재직일수</td><td>${days.toLocaleString()}일 (약 ${(days/365).toFixed(1)}년)</td></tr>
+<tr><td>최근 3개월 날짜 수</td><td>${d3}일</td></tr>
+<tr><td>1일 평균임금</td><td>${won(avg)}</td></tr>
+<tr><td>30일분 평균임금</td><td>${won(avg*30)}</td></tr></table>`;
+$('out').innerHTML=html});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>

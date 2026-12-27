@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주휴수당 계산기 2027 (시급 10,700원 기준) | 사장님 계산기</title><meta name="description" content="2027년 최저시급 10,700원 기준 주휴수당 계산기. 하루 근무시간과 주 근무일만 넣으면 주휴수당, 주급, 월 환산액을 계산하고 주 15시간 조건도 자동으로 확인합니다.">
+<link rel="canonical" href="https://calc.muster-studio.com/weekly-holiday-pay/"><meta property="og:title" content="주휴수당 계산기 2027 (시급 10,700원 기준) | 사장님 계산기"><meta property="og:description" content="2027년 최저시급 10,700원 기준 주휴수당 계산기. 하루 근무시간과 주 근무일만 넣으면 주휴수당, 주급, 월 환산액을 계산하고 주 15시간 조건도 자동으로 확인합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/weekly-holiday-pay/">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>주휴수당 계산기</h1><p class="lead">하루 몇 시간, 일주일에 며칠 일하는지만 넣으면 주휴수당이 나옵니다.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="row"><label>시급</label><div class="inp"><input id="wage" inputmode="numeric" data-money value="10,700"><span>원</span></div><small>2027년 최저시급은 10,700원입니다.</small></div>
+ <div class="two">
+  <div class="row"><label>하루 근무시간</label><div class="inp"><input id="hours" inputmode="decimal" value="5"><span>시간</span></div><small>쉬는 시간은 빼고 적어 주세요</small></div>
+  <div class="row"><label>일주일 근무일</label><div class="inp"><input id="days" inputmode="numeric" value="5"><span>일</span></div></div>
+ </div>
+ <div class="result" id="out"></div>
+</div>
+
+<article>
+<h2>주휴수당이란</h2>
+<p>일주일에 정해진 날을 모두 나온 직원에게 하루치 임금을 더 주는 제도입니다. <b>일주일에 15시간 이상</b> 일하기로 한 직원이라면 알바·정직원, 가게 규모(5인 미만 포함)와 상관없이 줘야 합니다.</p>
+<h2>계산 방법</h2>
+<p class="formula">주휴수당 = (1주 근무시간 ÷ 40) × 8 × 시급</p>
+<p>1주 근무시간이 40시간을 넘어도 주휴수당은 <b>최대 8시간분</b>까지만 계산합니다.</p>
+<table><tr><th>근무 형태</th><th>1주 시간</th><th>주휴수당 (시급 10,700원)</th></tr>
+<tr><td>하루 3시간 × 4일</td><td>12시간</td><td>없음 (15시간 미만)</td></tr>
+<tr><td>하루 5시간 × 3일</td><td>15시간</td><td>32,100원</td></tr>
+<tr><td>하루 5시간 × 5일</td><td>25시간</td><td>53,500원</td></tr>
+<tr><td>하루 8시간 × 5일</td><td>40시간</td><td>85,600원</td></tr></table>
+<h2>자주 묻는 질문</h2>
+<details><summary>주휴수당을 받으려면 어떤 조건이 필요한가요?</summary><p>① 1주 근무하기로 한 시간이 15시간 이상이고 ② 그 주에 정해진 근무일을 모두 나와야 합니다(지각·조퇴는 결근이 아닙니다). 또 고용노동부 해석에 따르면 ③ 그 다음 주에도 근로관계가 이어져야 해서, 한 주를 다 채우고 바로 그만두면 마지막 주 주휴수당은 생기지 않을 수 있습니다.</p></details>
+<details><summary>5인 미만 가게도 줘야 하나요?</summary><p>네. 주휴수당은 가게 규모와 상관없이 적용됩니다. (5인 미만에서 빠지는 건 야간·연장·휴일 가산수당 쪽입니다.)</p></details>
+<details><summary>월급으로 환산하면 얼마인가요?</summary><p>한 달은 평균 4.345주(365일 ÷ 7 ÷ 12)로 계산합니다. 위 계산기의 '월 환산'이 이 기준입니다.</p></details>
+<p class="src">기준: 근로기준법 제55조, 시행령 제30조 / 2027년 최저임금 10,700원 (고용노동부 고시). 이 계산은 참고용이며, 정확한 판단은 고용노동부(국번 없이 1350) 또는 노무사와 확인하세요.</p>
+</article>
+<script>
+bind(()=>{const w=num('wage'),h=num('hours'),d=num('days');const week=h*d;const W=4.345;
+let html='';
+if(week<15){html=`<div class="lbl">주휴수당</div><div class="big">없음</div><table><tr><td>1주 근무시간</td><td>${week}시간</td></tr><tr><td>주급 (근무분만)</td><td>${won(w*week)}</td></tr><tr><td>월 환산</td><td>${won(w*week*W)}</td></tr></table><div class="warn">1주 근무시간이 15시간 미만이라 주휴수당 대상이 아닙니다.</div>`}
+else{const hh=Math.min(week,40)/40*8;const pay=hh*w;
+html=`<div class="lbl">1주 주휴수당</div><div class="big">${won(pay)}</div><table>
+<tr><td>1주 근무시간</td><td>${week}시간</td></tr><tr><td>주휴시간</td><td>${Math.round(hh*100)/100}시간</td></tr>
+<tr><td>주급 (근무분 + 주휴)</td><td>${won(w*Math.min(week,40)+pay)}</td></tr>
+<tr><td>월 환산 (×4.345주)</td><td>${won((w*Math.min(week,40)+pay)*W)}</td></tr>
+<tr><td>그중 한 달 주휴수당</td><td>${won(pay*W)}</td></tr></table>`;
+if(h>8||week>40)html+=`<div class="warn">하루 8시간·주 40시간을 넘는 시간은 연장근로입니다. 5인 이상 가게라면 넘는 시간에 50%를 더 줘야 해서, 알바 월급 계산기로 다시 확인하세요.</div>`}
+if(w&&w<10700)html+=`<div class="warn">시급이 2027년 최저임금(10,700원)보다 낮습니다.</div>`;
+$('out').innerHTML=html});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>
