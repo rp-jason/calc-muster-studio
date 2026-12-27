@@ -27,6 +27,7 @@
  <div class="row"><label>지난 기간 영업일</label><div class="inp"><input id="days" inputmode="numeric" value="15"><span>일</span></div><small id="daysNote">성적표에 매출을 넣었다면 자동으로 채워집니다.</small></div>
  <div class="row"><label>하루 테이블 회전 수</label><div class="inp"><input id="turns" inputmode="decimal" value="2"><span>회전</span></div><small>테이블 하나에 하루 평균 몇 팀이 앉을 수 있는지 (예: 저녁 장사 2회전)</small></div>
  <div class="row"><label>지난 기간 매출</label><div class="inp"><input id="sales" inputmode="numeric" data-money value="28,000,000"><span>원</span></div><small>팀당·1인당 매출 계산용</small></div>
+ <div class="row"><label>이번 홍보에 쓸 광고비</label><div class="inp"><input id="ad" inputmode="numeric" data-money placeholder="0"><span>원</span></div><small>몇 팀이 더 와야 본전인지 계산합니다</small></div>
  <div class="row"><label>목표 이용률</label><div class="inp"><input id="goal" inputmode="numeric" value="70"><span>%</span></div><small>테이블이 이 정도는 차야 한다고 보는 기준</small></div>
 </div>
 <div class="result" id="out"></div>
@@ -64,8 +65,8 @@ h+=`</div>`;
 const over=SEG.map((s,i)=>g[i]>cap[i]&&cap[i]>=0?i:-1).filter(i=>i>=0&&g[i]>cap[i]);
 // 홍보 추천: 목표 대비 모자란 매출이 가장 큰 자리
 const order=SEG.map((s,i)=>i).filter(i=>t[i]).sort((a,b)=>gainDay[b]-gainDay[a]);
-if(order.length&&gainDay[order[0]]>0){const i=order[0],s=SEG[i];
- h+=`<div class="rec">📣 <b>남은 기간 홍보는 '${s.who}'에 집중하세요.</b><br>${s.nm} 이용률이 ${fmtp(util[i])}로 목표(${fmtp(goal)})보다 낮습니다. 하루 <b>${Math.ceil(shortDay[i]*10)/10}팀</b>을 더 받으면 하루 약 <b>${won(gainDay[i])}</b> 매출이 늘어납니다.<br><span style="color:var(--sub);font-size:14px">추천: ${s.how}</span></div>`;
+if(order.length&&gainDay[order[0]]>0){const i=order[0],s=SEG[i];const adc=num('ad');const teamRev=s.size*per;const cmr=(()=>{try{const v=JSON.parse(localStorage.getItem('bossCalc.summary')||'null');return v&&v.cm?v.cm:0.55}catch(e){return 0.55}})();
+ h+=`<div class="rec">📣 <b>남은 기간 홍보는 '${s.who}'에 집중하세요.</b><br>${s.nm} 이용률이 ${fmtp(util[i])}로 목표(${fmtp(goal)})보다 낮습니다. 하루 <b>${Math.ceil(shortDay[i]*10)/10}팀</b>을 더 받으면 하루 약 <b>${won(gainDay[i])}</b> 매출이 늘어납니다.<br><span style="color:var(--sub);font-size:14px">추천: ${s.how}</span>`+(adc&&teamRev?`<br>💸 광고비로 ${won(adc)}을 쓴다면, 이 인원대 손님이 <b>${Math.ceil(adc/(teamRev*cmr))}팀</b> 더 와야 본전입니다 (팀당 매출 ${won(teamRev)}, 남는 비율 ${Math.round(cmr*100)}% 기준).`:'')+`</div>`;
  if(order[1]!=null&&gainDay[order[1]]>0){const j=order[1];h+=`<div class="rec" style="background:#f4efe6">두 번째로는 <b>${SEG[j].who}</b> — 하루 ${Math.ceil(shortDay[j]*10)/10}팀 더 받으면 약 ${won(gainDay[j])}</div>`}}
 else if(order.length)h+=`<div class="okm">모든 자리가 목표 이용률 이상 차고 있습니다. 회전 수를 늘리거나(웨이팅 관리·식사 시간) 객단가를 올리는 쪽이 효과적입니다.</div>`;
 SEG.forEach((s,i)=>{if(t[i]&&util[i]>=0.95)h+=`<div class="warn">${s.nm}이 거의 꽉 찹니다(${fmtp(util[i])}). 이 인원대 손님을 놓치고 있을 수 있어, 테이블 배치를 바꿔 ${s.nm}을 늘리는 것도 검토해 보세요.</div>`});

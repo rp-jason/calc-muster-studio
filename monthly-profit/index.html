@@ -106,8 +106,8 @@
 
 <script>
 const KEY='bossCalc.monthly.v2';const W=4.345;
-let S=JSON.parse(localStorage.getItem(KEY)||'null')||{staff:[],costs:[{n:'임대료',v:0},{n:'관리비',v:0},{n:'전기·가스·수도',v:0},{n:'기타 (소모품·보험 등)',v:0}],f:{},wk:{}};
-const fields=['ym','goal','foodr','cardr','cardf','delivs','delivf','sanjae','tier','lsales','lfood','dorder','dpaid'];S.man=S.man||{};S.wk=S.wk||{};S.off=S.off||[];
+let S=JSON.parse(localStorage.getItem(KEY)||'null')||{staff:[],costs:[{n:'임대료',v:0},{n:'관리비',v:0},{n:'전기·가스·수도',v:0},{n:'광고·홍보비 (플레이스·배달앱 광고·인스타 등)',v:0},{n:'기타 (소모품·보험 등)',v:0}],f:{},wk:{}};
+const fields=['ym','goal','foodr','cardr','cardf','delivs','delivf','sanjae','tier','lsales','lfood','dorder','dpaid'];S.man=S.man||{};S.wk=S.wk||{};S.off=S.off||[];if(!S.costs.some(c=>/광고/.test(c.n||'')))S.costs.splice(Math.max(S.costs.length-1,0),0,{n:'광고·홍보비 (플레이스·배달앱 광고·인스타 등)',v:0});
 const DN=['월','화','수','목','금','토','일'];$('offd').innerHTML=DN.map((d,i)=>`<label><input type=checkbox data-off=${i} ${S.off.includes(i)?'checked':''}><span>${d}</span></label>`).join('');
 if(!S.f.ym){const t=new Date();S.f.ym=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')}
 fields.forEach(f=>{if(S.f[f]!=null)$(f).value=S.f[f]});if(S.f.tax)document.querySelector(`input[name=tax][value=${S.f.tax}]`).checked=true;if(S.f.size)document.querySelector(`input[name=size][value=${S.f.size}]`).checked=true;if(S.f.sev!=null)$('sev').checked=S.f.sev;if(S.f.dv)document.querySelector(`input[name=dv][value=${S.f.dv}]`).checked=true;
@@ -145,7 +145,7 @@ function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=rad
  const gen=f.tax==='gen',o5=f.size==='o5',sanjae=num('sanjae');
  const ds=Math.min(num('delivs'),100)/100;const vr=(gen?1/11:0)+num('foodr')/100+(1-ds)*num('cardr')/100*num('cardf')/100+ds*num('delivf')/100;
  let labor=0,lg=0,ler=0,lsv=0;S.staff.forEach((p,i)=>{const c=empCost(p,o5,sanjae,f.sev);labor+=c.total;lg+=c.g;ler+=c.er;lsv+=c.sv;const o=document.querySelector(`[data-out="${i}"]`);if(o){o.textContent=won(c.total);document.querySelector(`[data-det="${i}"]`).innerHTML=c.info}});
- const other=S.costs.reduce((a,c)=>a+M(c.v),0);const fixed=labor+other;const goal=M(f.goal);
+ const other=S.costs.reduce((a,c)=>a+M(c.v),0);const adv=S.costs.filter(c=>/광고|홍보|마케팅/.test(c.n||'')).reduce((a,c)=>a+M(c.v),0);const fixed=labor+other;const goal=M(f.goal);
  const {W:wks,n,m}=weeks(f.ym||'2027-01');const wkey=f.ym;S.wk[wkey]=S.wk[wkey]||[];const ws=S.wk[wkey];
  const cm=1-vr;const be=cm>0?fixed/cm:0;const tgt=cm>0?(fixed+goal)/cm:0;
  // 입력표
@@ -168,11 +168,11 @@ function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=rad
  h+=`<div class="scroll" style="margin-top:16px"><table class="wk" style="background:transparent;color:#fff"><tr><th style="background:#2a251e;color:#bdb3a5">주차 <small>(만원)</small></th><th style="background:#2a251e;color:#bdb3a5">외형매출</th><th style="background:#2a251e;color:#bdb3a5">고정비 배분</th><th style="background:#2a251e;color:#bdb3a5">순익</th></tr>
  ${rows.map(r=>`<tr><td style="border-color:#3a342b">${r.i+1}주차<br><small style="color:#9c9285">${m}/${r.w.s}~${r.w.e}</small></td><td style="border-color:#3a342b">${r.i<=last?mw(r.v):'-'}</td><td style="border-color:#3a342b">${mw(r.fx)}</td><td style="border-color:#3a342b">${r.i<=last?t(r.pr):'-'}</td></tr>`).join('')}
  <tr><td style="border-color:#3a342b"><b>합계</b></td><td style="border-color:#3a342b"><b>${mw(cum)}</b></td><td style="border-color:#3a342b">${mw(fixed*doneDays/n)}</td><td style="border-color:#3a342b"><b>${t(cumP)}</b></td></tr></table></div>
- <table><tr><td>변동비율 (매출 100원당 나가는 돈)</td><td>${(Math.round(vr*1000)/10)}%</td></tr><tr><td>한 달 고정비</td><td>${won(fixed)}</td></tr><tr><td>　└ 인건비 ${S.staff.length}명</td><td>${won(labor)}</td></tr><tr><td>　└ 임대료 등</td><td>${won(other)}</td></tr><tr><td>　└ 인건비 중 4대보험·퇴직적립</td><td>${won(ler+lsv)}</td></tr></table>`;
+ <table><tr><td>변동비율 (매출 100원당 나가는 돈)</td><td>${(Math.round(vr*1000)/10)}%</td></tr><tr><td>한 달 고정비</td><td>${won(fixed)}</td></tr><tr><td>　└ 인건비 ${S.staff.length}명</td><td>${won(labor)}</td></tr><tr><td>　└ 임대료 등</td><td>${won(other-adv)}</td></tr>${adv?`<tr><td>　└ 광고·홍보비</td><td>${won(adv)}</td></tr><tr><td>광고비 본전 매출 (광고로 이만큼은 더 팔아야 본전)</td><td>${won(cm>0?adv/cm:0)}${remBiz>0&&cm>0?` <small style="color:#bdb3a5">· 영업일 하루 ${won(adv/cm/Math.max(totBiz,1))}</small>`:''}</td></tr>`:''}<tr><td>　└ 인건비 중 4대보험·퇴직적립</td><td>${won(ler+lsv)}</td></tr></table>`;
  if(cm<=0)h+=`<div class="warn">변동비율이 100%를 넘습니다. 재료비율·수수료 입력을 확인하세요.</div>`;
  if(S.staff.length>=5&&!o5)h+=`<div class="warn">직원이 ${S.staff.length}명 담겨 있습니다. 상시 5인 이상이면 '5인 이상'을 골라야 연장·야간 가산이 반영됩니다.</div>`;
  $('final').innerHTML=h;$('stV').textContent=last<0?'-':won(projP);$('stV').className='v'+(projP<0&&last>=0?' neg':'');$('stM').innerHTML=last<0?'주차 매출을 넣어 주세요':`진척 ${Math.round(prog)}%<br>필요 일매출 ${won(needDay)}`;
- localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('bossCalc.summary',JSON.stringify({ym:wkey,m,remBiz,needDay,cum,doneBiz,avgDay,last}))}
+ localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('bossCalc.summary',JSON.stringify({ym:wkey,m,remBiz,needDay,cum,doneBiz,avgDay,last,cm}))}
 document.addEventListener('input',e=>{const t=e.target;if(['foodr','cardr','cardf','delivs','delivf'].includes(t.id))S.man[t.id]=true;if(t.dataset.wk!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):'';S.wk[S.f.ym][+t.dataset.wk]=M(t.value);calc();return}if(t.dataset.m!=null||t.dataset.money!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):''}
  const it=t.closest('[data-i]');if(it&&t.dataset.k){const p=S.staff[+it.dataset.i];p[t.dataset.k]=t.type==='checkbox'?t.checked:(t.dataset.m!=null?M(t.value):t.value)}
  const cl=t.closest('[data-c]');if(cl&&t.dataset.ck){const c=S.costs[+cl.dataset.c];c[t.dataset.ck]=t.dataset.ck==='v'?M(t.value):t.value}
