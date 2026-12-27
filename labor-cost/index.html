@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>알바 총인건비 계산기 · 사장님이 실제로 내는 돈 (주휴·4대보험·퇴직금·연차) | 사장님 계산기</title><meta name="description" content="시급과 근무 시간만 넣으면 주휴수당, 야간·연장 가산, 사장님 부담 4대보험, 퇴직금·연차 적립까지 더해 알바 한 명에게 한 달 실제로 드는 돈과 시간당 진짜 인건비를 계산합니다.">
+<link rel="canonical" href="https://muster-studio.com/labor-cost/"><meta property="og:title" content="알바 총인건비 계산기 · 사장님이 실제로 내는 돈 (주휴·4대보험·퇴직금·연차) | 사장님 계산기"><meta property="og:description" content="시급과 근무 시간만 넣으면 주휴수당, 야간·연장 가산, 사장님 부담 4대보험, 퇴직금·연차 적립까지 더해 알바 한 명에게 한 달 실제로 드는 돈과 시간당 진짜 인건비를 계산합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://muster-studio.com/labor-cost/">
+<link rel="stylesheet" href="/static/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276690579931938" crossorigin="anonymous"></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>알바 총인건비 계산기</h1><p class="lead">시급 10,700원짜리 알바가 사장님 지갑에서는 실제로 시간당 얼마인지 계산해 드립니다.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="two">
+  <div class="row"><label>시급</label><div class="inp"><input id="wage" inputmode="numeric" data-money value="10,700"><span>원</span></div><small>2027년 최저시급 10,700원</small></div>
+  <div class="row"><label>하루 근무 시간</label><div class="inp"><input id="hours" inputmode="decimal" value="6"><span>시간</span></div><small>쉬는 시간 뺀 실제 일한 시간</small></div>
+ </div>
+ <div class="two">
+  <div class="row"><label>일주일 근무 일수</label><div class="inp"><input id="days" inputmode="decimal" value="5"><span>일</span></div></div>
+  <div class="row"><label>그중 밤 10시~아침 6시</label><div class="inp"><input id="night" inputmode="decimal" value="0"><span>시간/일</span></div></div>
+ </div>
+ <div class="row"><label>직원 수 (사장님 빼고, 알바 포함)</label>
+  <div class="seg"><label><input type="radio" name="size" value="u5" checked><span>5명 미만</span></label><label><input type="radio" name="size" value="o5"><span>5명 이상</span></label></div>
+  <small>5명 이상이면 연장·야간 1.5배와 연차휴가가 적용됩니다.</small></div>
+ <div class="row"><label>보험 처리</label>
+  <div class="seg"><label><input type="radio" name="ins" value="ins" checked><span>4대보험</span></label><label><input type="radio" name="ins" value="33"><span>3.3% 처리</span></label></div></div>
+ <div class="row"><label>퇴직금 미리 적립해서 보기</label>
+  <div class="seg"><label><input type="radio" name="sev" value="y" checked><span>적립</span></label><label><input type="radio" name="sev" value="n"><span>빼고 보기</span></label></div>
+  <small>주 15시간 이상, 1년 이상 일하면 퇴직금이 생깁니다. 매달 월급의 1/12씩 쌓인다고 보고 계산합니다.</small></div>
+ <details><summary>산재보험 요율 고치기</summary><div class="row"><div class="inp"><input id="sanjae" inputmode="decimal" value="0.86"><span>%</span></div><small>음식점업 0.8% + 출퇴근 재해 0.06% (2026년 고시, 2027년 고시 나오면 업데이트)</small></div></details>
+ <div class="result" id="out"></div>
+</div>
+<div class="ad"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8276690579931938" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+<article>
+<h2>알바 인건비에 들어가는 것</h2>
+<table><tr><th>항목</th><th>언제 생기나</th></tr>
+<tr><td>기본급</td><td>일한 시간 × 시급</td></tr>
+<tr><td>주휴수당</td><td>일주일에 15시간 이상 일하면 하루치(최대 8시간) 추가</td></tr>
+<tr><td>연장·야간 가산</td><td>5인 이상: 하루 8시간·주 40시간 넘는 시간 1.5배, 밤 10시~아침 6시 0.5배 추가</td></tr>
+<tr><td>사장님 부담 4대보험</td><td>월급의 약 10.4% + 산재 (국민연금 5%, 건강 3.595%, 장기요양, 고용 1.15%)</td></tr>
+<tr><td>퇴직금</td><td>주 15시간 이상 + 1년 이상 근무 시, 1년에 한 달치</td></tr>
+<tr><td>연차휴가</td><td>5인 이상 + 주 15시간 이상: 1년 미만은 한 달 개근마다 1일</td></tr></table>
+<p class="formula">한 달 총인건비 = 월급(기본급+주휴+가산) + 4대보험 사장님분 + 퇴직금 적립 + 연차 적립</p>
+<p>한 달은 평균 4.345주로 계산합니다(365일 ÷ 7 ÷ 12).</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>알바도 3.3%로 처리해도 되나요?</summary><p>정해진 시간에 사장님 지시를 받아 일하면 근로자라서 원칙적으로 4대보험 대상입니다. 특히 한 달 60시간 이상 일하면 국민연금·건강보험도 가입해야 합니다. 3.3%로 처리했다가 나중에 근로자로 인정되면 보험료를 소급해서 낼 수 있으니 주의하세요.</p></details>
+<details><summary>4대보험 지원 제도는 없나요?</summary><p>작은 사업장의 저임금 근로자는 국민연금·고용보험료 일부를 나라에서 지원하는 '두루누리 사회보험' 제도가 있습니다. 대상과 지원율은 해마다 바뀌니 근로복지공단·4대사회보험 정보연계센터에서 확인하세요.</p></details>
+<details><summary>알바가 받는 돈(실수령액)이 궁금해요</summary><p><a href="/part-time-pay/">알바 월급 계산기</a>에서 근로자 쪽 공제(4대보험·3.3%)를 뺀 실수령액을 볼 수 있습니다.</p></details>
+</article>
+<p class="src">기준: 근로기준법 제55·56·60조, 2027년 최저임금 10,700원, 4대보험은 2027년 예정 요율(국민연금 10%, 건강보험 7.19%, 장기요양 건강보험료의 13.9%, 고용보험 사업주 1.15%). 확정 고시 시 업데이트합니다. 참고용 계산입니다.</p>
+<script>
+const W=4.345;
+bind(()=>{
+ const w=num('wage'),h=num('hours'),d=num('days'),nt=Math.min(num('night'),h),o5=radio('size')==='o5',ins=radio('ins')==='ins',sev=radio('sev')==='y',sj=num('sanjae')/100;
+ const week=h*d,overDay=Math.max(h-8,0)*d,reg=Math.min(week-overDay,40),ovH=week-reg;
+ const base=w*reg*W,juhu=week>=15?Math.min(reg,40)/40*8*w*W:0,ov=ovH*w*(o5?1.5:1)*W,ng=o5?nt*d*w*.5*W:0;
+ const g=base+juhu+ov+ng;
+ const hi=g*.03595,er=ins?g*.05+hi+hi*.139+g*.0115+g*sj:0;
+ const sv=sev&&week>=15?g/12:0;
+ const leave=o5&&week>=15?(week/d)*w:0;
+ const total=g+er+sv+leave;const workH=week*W;const perH=workH?total/workH:0;
+ let h2=`<div class="lbl">알바 1명, 한 달 총인건비</div><div class="big">${won(total)}</div>
+ <div class="lbl">실제 일한 시간당 <b style="color:#ffd24a">${won(perH)}</b> · 시급보다 ${w?Math.round((perH/w-1)*100):0}% 더 듭니다 · 1년 ${won(total*12)}</div>
+ <table><tr><td>기본급 (주 ${Math.round(week*10)/10}시간)</td><td>${won(base)}</td></tr>
+ <tr><td>주휴수당</td><td>${juhu?won(juhu):'없음 (주 15시간 미만)'}</td></tr>
+ ${ov?`<tr><td>연장근로${o5?' (1.5배)':''}</td><td>${won(ov)}</td></tr>`:''}${ng?`<tr><td>야간 가산 (0.5배)</td><td>${won(ng)}</td></tr>`:''}
+ <tr><td><b>월급 합계</b> (알바에게 주는 돈, 공제 전)</td><td><b>${won(g)}</b></td></tr>
+ <tr><td>4대보험 사장님분</td><td>${ins?won(er):'없음 (3.3%는 알바 월급에서 뗌)'}</td></tr>
+ <tr><td>퇴직금 적립</td><td>${sv?won(sv):(sev?'없음 (주 15시간 미만)':'빼고 계산')}</td></tr>
+ <tr><td>연차 적립</td><td>${leave?won(leave)+' (한 달 1일분)':(o5?'없음 (주 15시간 미만)':'없음 (5인 미만)')}</td></tr></table>`;
+ if(w&&w<10700)h2+=`<div class="warn">시급이 2027년 최저임금(10,700원)보다 낮습니다.</div>`;
+ if(!ins&&week*W>=60)h2+=`<div class="warn">한 달 ${Math.round(week*W)}시간 일하는 근로자는 4대보험 가입 대상입니다. 3.3%로 처리하면 나중에 보험료를 소급해서 낼 수 있습니다.</div>`;
+ h2+=`<div class="lbl" style="margin-top:10px">시급이 100원 오르면 한 달 약 ${won(w?total/w*100:0)} 더 듭니다.</div>`;
+ document.getElementById('out').innerHTML=h2;
+});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>
