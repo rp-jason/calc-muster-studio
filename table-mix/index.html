@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>테이블 구성 분석 — 2인·4인·단체석 어디가 비는지, 홍보 방향 계산 | 사장님 계산기</title><meta name="description" content="우리 가게 테이블 구성(2인석·4인석·6인석·8인석)과 인원별 손님 수를 넣으면 어떤 자리가 비는지, 데이트 손님과 단체 손님 중 어디에 홍보를 집중해야 하는지, 남은 영업일에 하루 몇 팀을 더 받아야 하는지 알려 줍니다.">
+<link rel="canonical" href="https://calc.muster-studio.com/table-mix/"><meta property="og:title" content="테이블 구성 분석 — 2인·4인·단체석 어디가 비는지, 홍보 방향 계산 | 사장님 계산기"><meta property="og:description" content="우리 가게 테이블 구성(2인석·4인석·6인석·8인석)과 인원별 손님 수를 넣으면 어떤 자리가 비는지, 데이트 손님과 단체 손님 중 어디에 홍보를 집중해야 하는지, 남은 영업일에 하루 몇 팀을 더 받아야 하는지 알려 줍니다."><meta property="og:type" content="website"><meta property="og:url" content="https://calc.muster-studio.com/table-mix/">
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>테이블 구성 분석</h1><p class="lead">데이트 손님이 부족한지, 단체 손님이 부족한지 숫자로 보고 남은 기간 홍보 방향을 정하세요.</p>
+<script src="/static/calc.js"></script>
+<style>
+.tb{width:100%;border-collapse:collapse;font-size:15px}.tb th,.tb td{padding:8px 4px;border-bottom:1px solid var(--line);text-align:center}.tb th{font-size:13px;color:var(--sub)}.tb td:first-child{text-align:left;font-weight:800;white-space:nowrap}
+.tb input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:10px;font:700 18px P;padding:9px 6px;text-align:center}
+.sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}.sec h2{font-size:19px;margin:0 0 12px}
+.seg-r{margin-top:12px}.seg-r div{display:flex;align-items:center;gap:10px;margin:8px 0;font-size:14px}.seg-r .nm{width:64px;font-weight:800;color:#fff}.seg-r .bar{flex:1;margin:0}.seg-r .v{width:110px;text-align:right;font-weight:800}
+.rec{background:#fff7ea;color:var(--ink);border-radius:14px;padding:14px 16px;margin-top:14px;line-height:1.6}.rec b{color:var(--acc)}
+.link{background:#2a251e;border-radius:12px;padding:12px 14px;margin-top:12px;font-size:14px;color:#e9e1d4}
+.bar{height:14px;background:#3a342b;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd24a;border-radius:99px}
+</style>
+<div class="calc">
+<div class="sec" style="border:0;padding:0"><h2>① 우리 가게 테이블</h2>
+<table class="tb"><tr><th></th><th>테이블 수</th><th>지난 기간 받은 팀 수</th></tr>
+<tr><td>2인석</td><td><input id="t2" inputmode="numeric" value="4"></td><td><input id="g2" inputmode="numeric" value="60"></td></tr>
+<tr><td>4인석</td><td><input id="t4" inputmode="numeric" value="8"></td><td><input id="g4" inputmode="numeric" value="210"></td></tr>
+<tr><td>6인석</td><td><input id="t6" inputmode="numeric" value="2"></td><td><input id="g6" inputmode="numeric" value="25"></td></tr>
+<tr><td>8인석 이상</td><td><input id="t8" inputmode="numeric" value="1"></td><td><input id="g8" inputmode="numeric" value="4"></td></tr></table>
+<small style="display:block;color:var(--sub);font-size:13px;margin-top:6px">'받은 팀 수'는 그 인원대 손님 팀 수입니다 (1~2명 → 2인석 줄, 3~4명 → 4인석 줄, 5~6명 → 6인석 줄, 7명 이상 → 8인석 줄). 포스 영수증의 인원수로 세거나 대략 적어도 됩니다.</small>
+</div>
+<div class="two" style="margin-top:14px">
+ <div class="row"><label>지난 기간 영업일</label><div class="inp"><input id="days" inputmode="numeric" value="15"><span>일</span></div><small id="daysNote">성적표에 매출을 넣었다면 자동으로 채워집니다.</small></div>
+ <div class="row"><label>하루 테이블 회전 수</label><div class="inp"><input id="turns" inputmode="decimal" value="2"><span>회전</span></div><small>테이블 하나에 하루 평균 몇 팀이 앉을 수 있는지 (예: 저녁 장사 2회전)</small></div>
+ <div class="row"><label>지난 기간 매출</label><div class="inp"><input id="sales" inputmode="numeric" data-money value="28,000,000"><span>원</span></div><small>팀당·1인당 매출 계산용</small></div>
+ <div class="row"><label>목표 이용률</label><div class="inp"><input id="goal" inputmode="numeric" value="70"><span>%</span></div><small>테이블이 이 정도는 차야 한다고 보는 기준</small></div>
+</div>
+<div class="result" id="out"></div>
+</div>
+
+<article>
+<h2>이렇게 계산합니다</h2>
+<table><tr><th>항목</th><th>계산</th></tr>
+<tr><td>받을 수 있는 팀 수</td><td>테이블 수 × 하루 회전 수 × 영업일</td></tr>
+<tr><td>이용률</td><td>실제 받은 팀 ÷ 받을 수 있는 팀 (작은 자리가 꽉 차면 남는 손님은 한 단계 큰 자리에 앉은 것으로 계산)</td></tr>
+<tr><td>1인당 매출</td><td>기간 매출 ÷ 추정 손님 수 (2인석 팀 2명, 4인석 팀 3.5명, 6인석 팀 5.5명, 8인석 팀 7.5명으로 추정)</td></tr>
+<tr><td>빈자리를 채우면 늘어나는 매출</td><td>목표 이용률까지 모자란 팀 수 × 그 인원대 팀당 매출</td></tr></table>
+<h2>자주 묻는 질문</h2>
+<details><summary>2명이 4인석에 앉으면 어떻게 계산하나요?</summary><p>2인석이 꽉 찬 경우에만 4인석에 앉은 것으로 봅니다. 4인석 이용률 안에 들어가지만 좌석 2개가 비는 셈이라, '좌석 낭비'로 따로 보여 드립니다.</p></details>
+<details><summary>팀 수를 어떻게 세나요?</summary><p>포스 영수증에 인원(객수)이 찍힌다면 1~2명, 3~4명, 5~6명, 7명 이상으로 나눠 세면 됩니다. 정확하지 않아도 대략적인 비율만 맞으면 홍보 방향을 잡는 데 충분합니다.</p></details>
+</article>
+<script>
+const SEG=[{k:2,nm:'2인석',size:2,who:'데이트·커플·2인 손님',how:'2인 세트/코스, 평일 저녁 데이트 콘텐츠(인스타 릴스), 기념일 서비스, 네이버 예약 2인 옵션'},
+{k:4,nm:'4인석',size:3.5,who:'가족·친구 3~4인 손님',how:'주말 가족 세트, 친구 모임 메뉴, 지역 맘카페·당근 홍보, 리뷰 이벤트'},
+{k:6,nm:'6인석',size:5.5,who:'소규모 모임·회식',how:'회식 코스·단체 예약 혜택, 근처 회사·동호회 대상 홍보, 네이버 예약 단체석 노출'},
+{k:8,nm:'8인석+',size:7.5,who:'단체·회식',how:'단체 회식 패키지(인원별 고정가), 송년·환영회 시즌 예약 받기, 기업 단골 관리'}];
+try{const sm=JSON.parse(localStorage.getItem('bossCalc.summary')||'null');if(sm&&sm.last>=0&&sm.doneBiz){$('days').value=sm.doneBiz;$('sales').value=Math.round(sm.cum).toLocaleString('ko-KR');$('daysNote').textContent=`${sm.m}월 성적표에서 불러왔습니다 (남은 영업일 ${sm.remBiz}일).`}}catch(e){}
+bind(()=>{const days=num('days'),turns=num('turns'),sales=num('sales'),goal=num('goal')/100;
+const sm=(()=>{try{return JSON.parse(localStorage.getItem('bossCalc.summary')||'null')}catch(e){return null}})();
+const t=SEG.map(s=>num('t'+s.k)),g=SEG.map(s=>num('g'+s.k));const cap=t.map(x=>x*turns*days);
+const used=[0,0,0,0];let waste=0;
+for(let i=0;i<4;i++){let left=g[i];for(let j=i;j<4&&left>0;j++){const free=cap[j]-used[j];const take=j===3?left:Math.min(left,Math.max(free,0));used[j]+=take;if(j>i)waste+=take*(SEG[j].size-SEG[i].size);left-=take}}
+const guests=g.reduce((a,x,i)=>a+x*SEG[i].size,0);const per=guests?sales/guests:0;
+const util=cap.map((c,i)=>c?used[i]/c:0);const totalCap=cap.reduce((a,b)=>a+b,0),totalUsed=used.reduce((a,b)=>a+b,0);
+const short=cap.map((c,i)=>Math.max(c*goal-used[i],0));const shortDay=short.map(x=>days?x/days:0);const gainDay=shortDay.map((x,i)=>x*SEG[i].size*per);
+const fmtp=x=>Math.round(x*100)+'%';
+let h=`<div class="lbl">전체 테이블 이용률</div><div class="big">${totalCap?fmtp(totalUsed/totalCap):'-'}</div><div class="lbl">1인당 매출 약 ${won(per)} · 팀당 평균 ${won(g.reduce((a,b)=>a+b,0)?sales/g.reduce((a,b)=>a+b,0):0)}</div><div class="seg-r">`;
+SEG.forEach((s,i)=>{if(!t[i]&&!g[i])return;h+=`<div><span class="nm">${s.nm}</span><span class="bar" style="flex:1"><i style="width:${Math.min(util[i]*100,100)}%;${util[i]<goal?'background:#ff8a5c':''}"></i></span><span class="v">${t[i]?fmtp(util[i]):'자리 없음'}</span></div>`});
+h+=`</div>`;
+const over=SEG.map((s,i)=>g[i]>cap[i]&&cap[i]>=0?i:-1).filter(i=>i>=0&&g[i]>cap[i]);
+// 홍보 추천: 목표 대비 모자란 매출이 가장 큰 자리
+const order=SEG.map((s,i)=>i).filter(i=>t[i]).sort((a,b)=>gainDay[b]-gainDay[a]);
+if(order.length&&gainDay[order[0]]>0){const i=order[0],s=SEG[i];
+ h+=`<div class="rec">📣 <b>남은 기간 홍보는 '${s.who}'에 집중하세요.</b><br>${s.nm} 이용률이 ${fmtp(util[i])}로 목표(${fmtp(goal)})보다 낮습니다. 하루 <b>${Math.ceil(shortDay[i]*10)/10}팀</b>을 더 받으면 하루 약 <b>${won(gainDay[i])}</b> 매출이 늘어납니다.<br><span style="color:var(--sub);font-size:14px">추천: ${s.how}</span></div>`;
+ if(order[1]!=null&&gainDay[order[1]]>0){const j=order[1];h+=`<div class="rec" style="background:#f4efe6">두 번째로는 <b>${SEG[j].who}</b> — 하루 ${Math.ceil(shortDay[j]*10)/10}팀 더 받으면 약 ${won(gainDay[j])}</div>`}}
+else if(order.length)h+=`<div class="okm">모든 자리가 목표 이용률 이상 차고 있습니다. 회전 수를 늘리거나(웨이팅 관리·식사 시간) 객단가를 올리는 쪽이 효과적입니다.</div>`;
+SEG.forEach((s,i)=>{if(t[i]&&util[i]>=0.95)h+=`<div class="warn">${s.nm}이 거의 꽉 찹니다(${fmtp(util[i])}). 이 인원대 손님을 놓치고 있을 수 있어, 테이블 배치를 바꿔 ${s.nm}을 늘리는 것도 검토해 보세요.</div>`});
+if(waste>0)h+=`<div class="warn">작은 자리가 모자라 큰 자리에 앉은 손님 때문에 약 ${Math.round(waste).toLocaleString()}석이 비었습니다 (하루 약 ${Math.round(waste/days)}석). 테이블을 붙였다 떼는 구성을 고려해 보세요.</div>`;
+if(sm&&sm.last>=0&&sm.remBiz>0&&sm.needDay>0){const avgTeam=g.reduce((a,b)=>a+b,0)?sales/g.reduce((a,b)=>a+b,0):0;const gap=Math.max(sm.needDay-sm.avgDay,0);
+ h+=`<div class="link">📊 <b>${sm.m}월 성적표와 연결</b><br>목표까지 남은 ${sm.remBiz}영업일 동안 하루 ${won(sm.needDay)}이 필요합니다 (지금까지 일평균 ${won(sm.avgDay)}).`+(gap>0&&order.length?`<br>하루 ${won(gap)}를 더 벌려면 <b>${SEG[order[0]].nm} 손님 하루 ${Math.ceil(gap/(SEG[order[0]].size*per)*10)/10}팀</b> 또는 평균 팀 기준 <b>${Math.ceil(gap/avgTeam*10)/10}팀</b>을 더 받으면 됩니다.`:'<br>✅ 지금 속도면 목표를 채웁니다.')+`</div>`}
+else h+=`<div class="link">💡 <a href="/monthly-profit/" style="color:#ffd24a">이번 달 가게 성적표</a>에 주차 매출을 넣으면, 남은 기간에 하루 몇 팀을 더 받아야 목표를 채우는지까지 연결해서 보여 드립니다.</div>`;
+$('out').innerHTML=h});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>

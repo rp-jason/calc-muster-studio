@@ -80,6 +80,7 @@
  <div class="scroll"><table class="wk" id="wkin"></table></div>
 </div>
 <div class="result" id="final"></div>
+<a class="tile" href="/table-mix/" style="margin-top:12px;border-color:var(--acc)"><i>🪑</i><b>테이블 구성으로 홍보 방향 정하기 →</b><span>2인·4인·단체석 중 어디가 비는지, 남은 기간 하루 몇 팀을 더 받아야 하는지</span></a>
 <div class="btns" style="margin-top:12px"><button class="btn g" onclick="window.print()">인쇄 · PDF로 저장</button><button class="btn g" id="reset">처음부터 다시</button></div>
 <div class="sticky"><div><div style="font-size:13px;color:#bdb3a5;font-weight:700">이번 달 예상 순이익</div><div class="v" id="stV">0원</div></div><div class="m" id="stM"></div></div>
 
@@ -171,7 +172,7 @@ function calc(){derive();const f={};fields.forEach(k=>f[k]=$(k).value);f.tax=rad
  if(cm<=0)h+=`<div class="warn">변동비율이 100%를 넘습니다. 재료비율·수수료 입력을 확인하세요.</div>`;
  if(S.staff.length>=5&&!o5)h+=`<div class="warn">직원이 ${S.staff.length}명 담겨 있습니다. 상시 5인 이상이면 '5인 이상'을 골라야 연장·야간 가산이 반영됩니다.</div>`;
  $('final').innerHTML=h;$('stV').textContent=last<0?'-':won(projP);$('stV').className='v'+(projP<0&&last>=0?' neg':'');$('stM').innerHTML=last<0?'주차 매출을 넣어 주세요':`진척 ${Math.round(prog)}%<br>필요 일매출 ${won(needDay)}`;
- localStorage.setItem(KEY,JSON.stringify(S))}
+ localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem('bossCalc.summary',JSON.stringify({ym:wkey,m,remBiz,needDay,cum,doneBiz,avgDay,last}))}
 document.addEventListener('input',e=>{const t=e.target;if(['foodr','cardr','cardf','delivs','delivf'].includes(t.id))S.man[t.id]=true;if(t.dataset.wk!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):'';S.wk[S.f.ym][+t.dataset.wk]=M(t.value);calc();return}if(t.dataset.m!=null||t.dataset.money!=null){const d=t.value.replace(/[^\d]/g,'');t.value=d?parseInt(d,10).toLocaleString('ko-KR'):''}
  const it=t.closest('[data-i]');if(it&&t.dataset.k){const p=S.staff[+it.dataset.i];p[t.dataset.k]=t.type==='checkbox'?t.checked:(t.dataset.m!=null?M(t.value):t.value)}
  const cl=t.closest('[data-c]');if(cl&&t.dataset.ck){const c=S.costs[+cl.dataset.c];c[t.dataset.ck]=t.dataset.ck==='v'?M(t.value):t.value}
