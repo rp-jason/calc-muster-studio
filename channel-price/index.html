@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>채널별 판매가 계산기 · 홀·포장·배민·쿠팡이츠·요기요 가격 정하기 | 사장님 계산기</title><meta name="description" content="재료비와 홀 가격(또는 목표 원가율)만 넣으면 포장·배민·쿠팡이츠·요기요에서 홀과 똑같이 남기려면 얼마에 팔아야 하는지 채널별 권장 판매가를 계산합니다.">
+<link rel="canonical" href="https://muster-studio.com/channel-price/"><meta property="og:title" content="채널별 판매가 계산기 · 홀·포장·배민·쿠팡이츠·요기요 가격 정하기 | 사장님 계산기"><meta property="og:description" content="재료비와 홀 가격(또는 목표 원가율)만 넣으면 포장·배민·쿠팡이츠·요기요에서 홀과 똑같이 남기려면 얼마에 팔아야 하는지 채널별 권장 판매가를 계산합니다."><meta property="og:type" content="website"><meta property="og:url" content="https://muster-studio.com/channel-price/">
+<link rel="stylesheet" href="/static/style.css"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276690579931938" crossorigin="anonymous"></script></head><body>
+<header class="top"><div class="wrap"><a class="logo" href="/">사장님 <b>계산기</b></a><nav><a href="/#all">전체 계산기</a></nav></div></header>
+<main class="wrap"><span class="badge">2027년 기준</span><h1>채널별 판매가 계산기</h1><p class="lead">같은 메뉴를 홀·포장·배달앱에 각각 얼마로 올려야 똑같이 남는지 한 번에 정해 드립니다.</p>
+<script src="/static/calc.js"></script>
+<div class="calc">
+ <div class="row"><label>재료 원가 (메뉴 1개)</label><div class="inp"><input id="cost" inputmode="numeric" data-money value="6,000"><span>원</span></div></div>
+ <div class="row"><label>기준 정하기</label>
+  <div class="seg"><label><input type="radio" name="mode" value="price" checked><span>홀 가격으로</span></label><label><input type="radio" name="mode" value="rate"><span>목표 원가율로</span></label></div></div>
+ <div class="row" id="r_price"><label>홀 판매가</label><div class="inp"><input id="hall" inputmode="numeric" data-money value="18,000"><span>원</span></div><small>메뉴판 가격 (부가세 포함)</small></div>
+ <div class="row" id="r_rate" style="display:none"><label>목표 원가율 (홀 기준)</label><div class="inp"><input id="rate" inputmode="decimal" value="35"><span>%</span></div><small>홀 가격을 이 원가율에 맞춰 먼저 정하고, 나머지 채널을 맞춥니다.</small></div>
+ <div class="two">
+  <div class="row"><label>포장 용기비 (메뉴 1개)</label><div class="inp"><input id="pack" inputmode="numeric" data-money value="500"><span>원</span></div></div>
+  <div class="row"><label>배달 1건당 평균 메뉴 수</label><div class="inp"><input id="items" inputmode="decimal" value="1.5"><span>개</span></div><small>배달비는 주문마다 붙어서 메뉴 수로 나눕니다.</small></div>
+ </div>
+ <div class="row"><label>과세 유형</label>
+  <div class="seg"><label><input type="radio" name="tax" value="gen" checked><span>일반과세자</span></label><label><input type="radio" name="tax" value="simple"><span>간이과세자·면세</span></label></div></div>
+ <div class="row"><label>우리 가게 매출 구간 (배민·쿠팡이츠)</label>
+  <div class="inp"><select id="tier"><option value="0">상위 35% (중개 7.8%)</option><option value="1" selected>35~50% (중개 6.8%)</option><option value="2">50~80% (중개 6.8%)</option><option value="3">하위 20% (중개 2.0%)</option></select></div></div>
+ <details><summary>채널별 요율 직접 고치기</summary>
+  <table class="tb2"><tr><th></th><th>중개 %</th><th>결제 %</th><th>가게 부담 배달비</th></tr>
+  <tr><td>앱 포장</td><td><input id="tk_m" inputmode="decimal"></td><td><input id="tk_p" inputmode="decimal" value="3"></td><td>-</td></tr>
+  <tr><td>배민</td><td><input id="bm_m" inputmode="decimal"></td><td><input id="bm_p" inputmode="decimal" value="3"></td><td><input id="bm_d" inputmode="numeric" data-money></td></tr>
+  <tr><td>쿠팡이츠</td><td><input id="cp_m" inputmode="decimal"></td><td><input id="cp_p" inputmode="decimal" value="3"></td><td><input id="cp_d" inputmode="numeric" data-money></td></tr>
+  <tr><td>요기요</td><td><input id="yg_m" inputmode="decimal" value="9.7"></td><td><input id="yg_p" inputmode="decimal" value="3"></td><td><input id="yg_d" inputmode="numeric" data-money value="2,900"></td></tr>
+  <tr><td>홀·전화포장 카드</td><td colspan="3"><input id="card" inputmode="decimal" value="1.0" style="width:80px"> %</td></tr></table>
+  <small>앱 포장은 배민·쿠팡이츠 매출 구간의 중개 요율을 그대로 씁니다. 모든 수수료·배달비에는 부가세 10%가 붙습니다.</small>
+ </details>
+ <div class="result" id="out"></div>
+</div>
+<div class="ad"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-8276690579931938" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+<article>
+<h2>왜 채널마다 가격이 달라야 하나요?</h2>
+<p>홀에서는 카드수수료 1% 정도만 빠지지만, 배달앱에서는 중개수수료·결제수수료·배달비·부가세까지 주문금액의 20~30%가 빠집니다. 포장에도 용기비가 들고, 앱으로 받은 포장 주문에는 중개수수료가 붙습니다. 그래서 모든 채널을 같은 가격으로 팔면 배달 주문이 늘수록 남는 돈은 줄어듭니다.</p>
+<h2>계산 방법</h2>
+<p class="formula">채널 판매가 = (홀에서 남는 돈 + 재료비 + 용기비 + 배달비 ÷ 메뉴 수) ÷ (1 − 수수료율)</p>
+<p>일반과세자는 매출의 1/11을 부가세로 떼고, 앱 수수료에 붙은 부가세는 공제받는 기준으로 계산합니다. 권장 판매가는 1만 원 미만은 100원, 1만 원 이상은 500원 단위로 올려서 보여 드립니다.</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>배달 가격을 홀보다 비싸게 받아도 되나요?</summary><p>됩니다. 다만 배달앱 화면이나 가게 안내에 '배달 가격은 매장과 다릅니다'라고 알려 두는 게 좋습니다. 가격을 다 올리기 부담스러우면 배달 전용 세트나 최소주문금액으로 주문금액을 키우는 방법도 있습니다.</p></details>
+<details><summary>배달 1건당 평균 메뉴 수는 어떻게 아나요?</summary><p>배달앱 정산 내역에서 한 달 메뉴 판매 개수를 주문 건수로 나누면 됩니다. 1인분 메뉴 위주면 1~1.5, 2~3인 세트 위주면 2 이상인 경우가 많습니다.</p></details>
+<details><summary>배달앱별 실제 입금액도 보고 싶어요</summary><p><a href="/delivery-fee/">배달앱 수수료 비교 계산기</a>에서 주문 1건 기준 통장 입금액과 남는 돈을 앱별로 비교할 수 있습니다.</p></details>
+</article>
+<style>.tb2{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.tb2 th,.tb2 td{padding:5px 3px;text-align:center}.tb2 td:first-child{font-weight:800;text-align:left;white-space:nowrap}.tb2 input{width:100%;min-width:0;border:1.5px solid var(--line);border-radius:8px;font:700 16px P;padding:7px 4px;text-align:center}
+.cmp{width:100%;border-collapse:collapse;font-size:14px}.cmp th,.cmp td{padding:8px 3px;text-align:right;border-bottom:1px solid #3a342b}.cmp th{color:#bdb3a5;font-size:12px}.cmp td:first-child,.cmp th:first-child{text-align:left;white-space:nowrap;font-weight:800}.cmp td.p{color:#ffd24a;font-weight:800;font-size:16px}</style>
+<script>
+const TIER=[[7.8,3400],[6.8,3100],[6.8,2900],[2.0,2900]];let lastTier=null;
+const nice=v=>v<=0?0:(v<10000?Math.ceil(v/100)*100:Math.ceil(v/500)*500);
+const setv=(id,v)=>{const e=document.getElementById(id);e.value=e.hasAttribute('data-money')?Number(v).toLocaleString('ko-KR'):v};
+bind(()=>{
+ const tier=+document.getElementById('tier').value;
+ if(tier!==lastTier){lastTier=tier;const[m,d]=TIER[tier];setv('tk_m',m);['bm','cp'].forEach(a=>{setv(a+'_m',m);setv(a+'_d',d)})}
+ const mode=radio('mode');document.getElementById('r_price').style.display=mode==='price'?'':'none';document.getElementById('r_rate').style.display=mode==='rate'?'':'none';
+ const c=num('cost'),pack=num('pack'),items=Math.max(num('items'),1),gen=radio('tax')==='gen',k=gen?1.1:1,card=num('card')/100;
+ let hall=mode==='price'?num('hall'):(num('rate')?nice(c/(num('rate')/100)*k):0);
+ const hallKeep=gen?(hall/1.1-hall*card-c):(hall-hall*card*1.1-c);
+ const keepAt=(P,x)=>gen?(P/1.1-P*(x.m+x.p)-x.fe-x.ce-c):(P-(P*(x.m+x.p)+x.fe)*1.1-x.ce-c);
+ const solve=x=>{const den=gen?(1/1.1-x.m-x.p):(1-(x.m+x.p)*1.1);return den>0?nice((hallKeep+c+x.ce+x.fe*(gen?1:1.1))/den):0};
+ const ch=[{nm:'홀',m:card,p:0,ce:0,fe:0,note:'기준'},
+  {nm:'전화·방문 포장',m:card,p:0,ce:pack,fe:0,note:'카드 + 용기비'},
+  {nm:'앱 포장',m:num('tk_m')/100,p:num('tk_p')/100,ce:pack,fe:0,note:'중개+결제 + 용기비'}];
+ [['배민','bm'],['쿠팡이츠','cp'],['요기요','yg']].forEach(([nm,a])=>{const d=num(a+'_d')/items;ch.push({nm:nm+' 배달',m:num(a+'_m')/100,p:num(a+'_p')/100,ce:pack,fe:d,note:`배달비 1개당 ${won(d)}`})});
+ ch.forEach((x,i)=>x.P=i?solve(x):hall);
+ const rate=hall?c/(hall/k)*100:0;
+ let h=`<div class="lbl">메뉴 1개 팔 때 홀에서 남는 돈 (재료비 뺀 금액)</div><div class="big">${won(hallKeep)}</div><div class="lbl">홀 가격 ${won(hall)} · 원가율 ${pct(rate)}</div>
+ <table class="cmp" style="margin-top:12px"><tr><th>채널</th><th>권장 판매가</th><th>홀 대비</th></tr>`+
+ ch.map((x,i)=>`<tr><td>${x.nm}<br><small style="font-weight:400;color:#bdb3a5">${x.note}</small></td><td class="p">${won(x.P)}</td><td>${!i?'-':(x.P>hall?'+'+won(x.P-hall):'같음')}</td></tr>`).join('')+`</table>`;
+ const dl=ch.slice(3).map(x=>({x,loss:hallKeep-keepAt(hall,x)}));const mx=dl.reduce((a,b)=>b.loss>a.loss?b:a);
+ if(hall&&mx.loss>0)h+=`<div class="okm">배달도 홀과 같은 ${won(hall)}에 팔면, ${mx.x.nm}에서는 메뉴 1개당 ${won(mx.loss)} 덜 남습니다. 한 달 배달 메뉴 500개면 약 ${won(mx.loss*500)}입니다.</div>`;
+ if(hallKeep<=0)h+=`<div class="warn">홀 가격에서도 재료비를 못 건집니다. 홀 가격부터 올려 주세요.</div>`;
+ h+=`<div class="lbl" style="margin-top:10px">모든 채널에서 홀과 같은 금액이 남도록 맞춘 가격입니다. 인건비·임대료는 빼기 전 금액입니다.</div>`;
+ document.getElementById('out').innerHTML=h;
+});
+</script>
+
+</main>
+<footer><div class="wrap">사장님 계산기 · Muster Studio · <a href="/about/">소개</a> · <a href="/privacy/">개인정보처리방침</a><br>모든 계산 결과는 참고용이며 법적 효력이 없습니다. 정확한 판단은 고용노동부(1350), 국세청(126), 노무사·세무사와 확인하세요.</div></footer>
+</body></html>
